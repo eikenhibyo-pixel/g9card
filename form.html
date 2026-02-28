@@ -268,59 +268,55 @@
   <!-- フォーム -->
   <form id="mainForm" novalidate>
 
-    <!-- Section 1 -->
+    <!-- 名前 -->
     <div class="form-section">
-      <div class="form-section-title">あなたと推し</div>
       <div class="field">
-        <label><span class="q-num">Q1</span>あなたの名前<span class="q-note">ハンドルネーム可</span></label>
-        <input type="text" id="q1" maxlength="40" placeholder="例：えいけん">
+        <label>あなたの名前<span class="q-note">ハンドルネーム可</span></label>
+        <input type="text" id="name" maxlength="40" placeholder="例：えいけん">
       </div>
       <div class="field">
-        <label><span class="q-num">Q2</span>推しの名前</label>
-        <input type="text" id="q2" maxlength="40" placeholder="例：◯◯◯">
+        <label>推しの名前</label>
+        <input type="text" id="oshi" maxlength="40" placeholder="例：◯◯◯">
       </div>
     </div>
 
-    <!-- Section 2 -->
+    <!-- Q1-Q3 -->
     <div class="form-section">
-      <div class="form-section-title">推しのこと</div>
       <div class="field">
-        <label><span class="q-num">Q3</span>推しを最初に知ったきっかけ</label>
+        <label><span class="q-num">Q1</span>推しを最初に知ったきっかけ</label>
+        <textarea id="q1" placeholder=""></textarea>
+      </div>
+      <div class="field">
+        <label><span class="q-num">Q2</span>推しが一番輝いて見えた、あの瞬間</label>
+        <textarea id="q2" placeholder=""></textarea>
+      </div>
+      <div class="field">
+        <label><span class="q-num">Q3</span>あの知らせを受けたとき、最初に浮かんだ言葉</label>
         <textarea id="q3" placeholder=""></textarea>
       </div>
+    </div>
+
+    <!-- Q4-Q5 -->
+    <div class="form-section">
       <div class="field">
-        <label><span class="q-num">Q5</span>一番「誇らしい」と感じた瞬間</label>
+        <label><span class="q-num">Q4</span>今だから好きだったと思う推しの"不完全さ"<span class="q-note">当時はうまく言えなかったけれど</span></label>
+        <textarea id="q4" placeholder=""></textarea>
+      </div>
+      <div class="field">
+        <label><span class="q-num">Q5</span>今だから伝えたい「ごめん」</label>
         <textarea id="q5" placeholder=""></textarea>
       </div>
+    </div>
+
+    <!-- Q6-Q7 -->
+    <div class="form-section">
       <div class="field">
-        <label><span class="q-num">Q6</span>卒業を知ったとき、最初に浮かんだ言葉</label>
+        <label><span class="q-num">Q6</span>推しのおかげで一番変わったと思うところ</label>
         <textarea id="q6" placeholder=""></textarea>
       </div>
-    </div>
-
-    <!-- Section 3 -->
-    <div class="form-section">
-      <div class="form-section-title">今だから言えること</div>
       <div class="field">
-        <label><span class="q-num">Q7</span>今だから好きだったと思う推しの"不完全さ"<span class="q-note">当時はうまく言えなかったけれど</span></label>
-        <textarea id="q7" placeholder=""></textarea>
-      </div>
-      <div class="field">
-        <label><span class="q-num">Q8</span>今だから伝えたい「ごめん」</label>
-        <textarea id="q8" placeholder=""></textarea>
-      </div>
-    </div>
-
-    <!-- Section 4 -->
-    <div class="form-section">
-      <div class="form-section-title">推しが残してくれたもの</div>
-      <div class="field">
-        <label><span class="q-num">Q10</span>推しのおかげで一番変わったと思うところ</label>
-        <textarea id="q10" placeholder=""></textarea>
-      </div>
-      <div class="field">
-        <label><span class="q-num">Q12</span>推しから受け取ったもの全部ひっくるめて、今のあなたが伝えたい言葉<span class="q-note">長文可</span></label>
-        <textarea id="q12" class="large" placeholder="推しから受け取ったもの全部ひっくるめて、今のあなたが伝えたい言葉"></textarea>
+        <label><span class="q-num">Q7</span>推しから受け取ったもの全部ひっくるめて、今のあなたが伝えたい言葉<span class="q-note">長文可</span></label>
+        <textarea id="q7" class="large" placeholder="推しから受け取ったもの全部ひっくるめて、今のあなたが伝えたい言葉"></textarea>
       </div>
     </div>
 
@@ -343,41 +339,41 @@
 
         <div class="qa-list" id="qaList">
 
+          <div class="qa-item" id="qa-1">
+            <div class="q">Q1. 知ったきっかけ</div>
+            <div class="a" id="qa-1-a"></div>
+          </div>
+
+          <div class="qa-item" id="qa-2">
+            <div class="q">Q2. 推しが一番輝いて見えた、あの瞬間</div>
+            <div class="a" id="qa-2-a"></div>
+          </div>
+
           <div class="qa-item" id="qa-3">
-            <div class="q">Q3. 知ったきっかけ</div>
+            <div class="q">Q3. あの知らせを受けたとき、最初に浮かんだ言葉</div>
             <div class="a" id="qa-3-a"></div>
           </div>
 
-          <div class="qa-item" id="qa-5">
-            <div class="q">Q5. 一番誇らしかった瞬間</div>
-            <div class="a" id="qa-5-a"></div>
+          <div class="qa-group" id="qa-group-45">
+            <div class="qa-group-label">― 今だから言えること ―</div>
+            <div class="qa-item" id="qa-4">
+              <div class="q">Q4. 今だから好きだったと思う"不完全さ"</div>
+              <div class="a" id="qa-4-a"></div>
+            </div>
+            <div class="qa-item" id="qa-5">
+              <div class="q">Q5. 今だから伝えたい「ごめん」</div>
+              <div class="a" id="qa-5-a"></div>
+            </div>
           </div>
 
           <div class="qa-item" id="qa-6">
-            <div class="q">Q6. 卒業を知ったとき最初に浮かんだ言葉</div>
+            <div class="q">Q6. 推しのおかげで一番変わったところ</div>
             <div class="a" id="qa-6-a"></div>
           </div>
 
-          <div class="qa-group" id="qa-group-78">
-            <div class="qa-group-label">― 今だから言えること ―</div>
-            <div class="qa-item" id="qa-7">
-              <div class="q">Q7. 今だから好きだったと思う"不完全さ"</div>
-              <div class="a" id="qa-7-a"></div>
-            </div>
-            <div class="qa-item" id="qa-8">
-              <div class="q">Q8. 今だから伝えたい「ごめん」</div>
-              <div class="a" id="qa-8-a"></div>
-            </div>
-          </div>
-
-          <div class="qa-item" id="qa-10">
-            <div class="q">Q10. 推しのおかげで一番変わったところ</div>
-            <div class="a" id="qa-10-a"></div>
-          </div>
-
-          <div class="qa-item" id="qa-12">
-            <div class="q">Q12. 受け取ったもの全部ひっくるめて伝えたい言葉</div>
-            <div class="a" id="qa-12-a"></div>
+          <div class="qa-item" id="qa-7">
+            <div class="q">Q7. 受け取ったもの全部ひっくるめて伝えたい言葉</div>
+            <div class="a" id="qa-7-a"></div>
           </div>
 
         </div>
@@ -405,19 +401,19 @@
 <script src="https://cdn.jsdelivr.net/npm/modern-screenshot@4.4.39/dist/index.js"></script>
 
 <script>
-// Q ラベル（カードと同じ短縮版）
+// Q ラベル（テキストコピー用）
 const Q_LABELS = {
-  3:  'Q3. 知ったきっかけ',
-  5:  'Q5. 一番誇らしかった瞬間',
-  6:  'Q6. 卒業を知ったとき最初に浮かんだ言葉',
-  7:  'Q7. 今だから好きだったと思う"不完全さ"',
-  8:  'Q8. 今だから伝えたい「ごめん」',
-  10: 'Q10. 推しのおかげで一番変わったところ',
-  12: 'Q12. 受け取ったもの全部ひっくるめて伝えたい言葉',
+  1: 'Q1. 知ったきっかけ',
+  2: 'Q2. 推しが一番輝いて見えた、あの瞬間',
+  3: 'Q3. あの知らせを受けたとき、最初に浮かんだ言葉',
+  4: 'Q4. 今だから好きだったと思う"不完全さ"',
+  5: 'Q5. 今だから伝えたい「ごめん」',
+  6: 'Q6. 推しのおかげで一番変わったところ',
+  7: 'Q7. 受け取ったもの全部ひっくるめて伝えたい言葉',
 };
 
-function getVal(n) {
-  return (document.getElementById(`q${n}`)?.value || '').trim();
+function getVal(id) {
+  return (document.getElementById(id)?.value || '').trim();
 }
 
 function setStatus(msg, cls = '') {
@@ -428,8 +424,8 @@ function setStatus(msg, cls = '') {
 
 // ---- カード更新 ----
 function updateCard() {
-  const name = getVal(1);
-  const oshi = getVal(2);
+  const name = getVal('name');
+  const oshi = getVal('oshi');
 
   // ヘッダ（textContent でXSS対策）
   document.getElementById('cFrom').textContent = `from ${name || '—'}`;
@@ -437,8 +433,8 @@ function updateCard() {
   document.getElementById('cTitle').textContent = oshi ? `ありがとう、${oshi}` : 'ありがとう';
 
   // 各項目：回答があれば表示、なければ非表示
-  for (const id of [3, 5, 6, 7, 8, 10, 12]) {
-    const val = getVal(id);
+  for (const id of [1, 2, 3, 4, 5, 6, 7]) {
+    const val = getVal(`q${id}`);
     const item = document.getElementById(`qa-${id}`);
     item.hidden = !val;
     if (val) {
@@ -446,8 +442,8 @@ function updateCard() {
     }
   }
 
-  // Q7-8 グループ：2問すべて空なら非表示
-  document.getElementById('qa-group-78').hidden = !(getVal(7) || getVal(8));
+  // Q4-5 グループ：2問すべて空なら非表示
+  document.getElementById('qa-group-45').hidden = !(getVal('q4') || getVal('q5'));
 }
 
 // ---- プレビューボタン ----
@@ -474,7 +470,7 @@ document.getElementById('btnSave').addEventListener('click', async () => {
     const dataUrl = await modernScreenshot.domToPng(card, { scale });
     const a = document.createElement('a');
     a.href = dataUrl;
-    a.download = `推し卒業テンプレ_${getVal(2) || 'card'}.png`;
+    a.download = `推し卒業テンプレ_${getVal('oshi') || 'card'}.png`;
     a.click();
     setStatus('保存しました', 'ok');
   } catch (e) {
@@ -486,8 +482,8 @@ document.getElementById('btnSave').addEventListener('click', async () => {
 
 // ---- テキストをコピー ----
 document.getElementById('btnCopy').addEventListener('click', async () => {
-  const name = getVal(1);
-  const oshi = getVal(2);
+  const name = getVal('name');
+  const oshi = getVal('oshi');
 
   const lines = ['推し卒業テンプレ'];
   if (oshi) lines.push(`To: ${oshi}`);
@@ -495,7 +491,7 @@ document.getElementById('btnCopy').addEventListener('click', async () => {
   lines.push('');
 
   for (const [id, label] of Object.entries(Q_LABELS)) {
-    const val = getVal(Number(id));
+    const val = getVal(`q${id}`);
     if (val) {
       lines.push(label);
       lines.push(`→ ${val}`);
