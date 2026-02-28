@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>推し卒業テンプレ</title>
+  <!-- Bunny Fonts: Google Fonts の代替（IP送信なし・SIL OFL） -->
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=noto-sans-jp:400,700|noto-serif-jp:400,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+      background: #f5f5f5;
+      color: #111;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* サイトヘッダ */
+    .site-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .site-header h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .site-header p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* フォームセクション */
+    .form-section {
+      margin-bottom: 24px;
+    }
+    .form-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #D8000D;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #f0c0c0;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: #444;
+      margin-bottom: 5px;
+      line-height: 1.5;
+    }
+    .field label .q-num {
+      font-weight: 700;
+      color: #D8000D;
+      margin-right: 4px;
+    }
+    .field label .q-note {
+      font-size: 11px;
+      color: #999;
+      margin-left: 4px;
+    }
+    .field input[type=text],
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #fff;
+      color: #111;
+      line-height: 1.5;
+      resize: vertical;
+      -webkit-appearance: none;
+    }
+    .field input[type=text]:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: #D8000D;
+    }
+    .field textarea { min-height: 76px; }
+    .field textarea.large { min-height: 108px; }
+
+    /* プレビューボタン */
+    .btn-preview {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background: #D8000D;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 36px;
+    }
+    .btn-preview:active { background: #b00009; }
+
+    /* プレビューセクション */
+    #previewSection { display: none; }
+    #previewSection.visible { display: block; }
+
+    .preview-label {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    /* ---- カード ---- */
+    .card-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    #card {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 2 / 3;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 24px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .accent-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: #D8000D;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .card-header .c-label {
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      color: #888;
+      margin-bottom: 3px;
+    }
+    .card-header .c-title {
+      font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #111;
+      line-height: 1.3;
+    }
+    .card-header .c-to {
+      font-size: 11px;
+      color: #D8000D;
+      margin-top: 3px;
+      font-weight: 700;
+    }
+
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .qa-item .q {
+      font-size: 7.5px;
+      letter-spacing: 0.08em;
+      color: #999;
+      margin-bottom: 2px;
+    }
+    .qa-item .a {
+      font-size: 10px;
+      color: #111;
+      line-height: 1.5;
+      border-left: 2px solid #D8000D;
+      padding-left: 6px;
+    }
+
+    /* Q7-8-9 グループ */
+    .qa-group {
+      border: 1px solid #f0c0c0;
+      border-radius: 5px;
+      padding: 7px 7px 5px;
+      background: #fff8f8;
+    }
+    .qa-group-label {
+      font-size: 7px;
+      letter-spacing: 0.1em;
+      color: #D8000D;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .qa-group .qa-item + .qa-item { margin-top: 6px; }
+
+    .card-footer {
+      position: absolute;
+      bottom: 14px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .card-footer .c-from { font-size: 10px; color: #555; }
+    .card-footer .c-tag  { font-size: 8px; color: #aaa; letter-spacing: 0.05em; }
+
+    /* ---- アクションボタン ---- */
+    #statusMsg {
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+      min-height: 16px;
+      margin-bottom: 10px;
+    }
+    #statusMsg.ok  { color: #2a7d2a; }
+    #statusMsg.err { color: #D8000D; }
+
+    .action-btns {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .btn-action {
+      flex: 1;
+      padding: 13px 8px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      -webkit-appearance: none;
+    }
+    .btn-save { background: #111; color: #fff; }
+    .btn-save:active { background: #333; }
+    .btn-copy { background: #fff; color: #111; border: 1.5px solid #ccc; }
+    .btn-copy:active { background: #f0f0f0; }
+    .btn-action:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .to-verify { font-size: 11px; color: #aaa; text-align: center; }
+    .to-verify a { color: #aaa; }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ヘッダ -->
+  <header class="site-header">
+    <h1>推し卒業テンプレ</h1>
+    <p>去りゆく推しへの本音を書く 12問。<br>全部答えなくても OK・ガチでもネタ混ぜでもどうぞ。</p>
+  </header>
+
+  <!-- フォーム -->
+  <form id="mainForm" novalidate>
+
+    <!-- Section 1 -->
+    <div class="form-section">
+      <div class="form-section-title">あなたと推し</div>
+      <div class="field">
+        <label><span class="q-num">Q1</span>あなたの名前<span class="q-note">ハンドルネーム可</span></label>
+        <input type="text" id="q1" maxlength="40" placeholder="例：えいけん">
+      </div>
+      <div class="field">
+        <label><span class="q-num">Q2</span>推しの名前</label>
+        <input type="text" id="q2" maxlength="40" placeholder="例：◯◯◯">
+      </div>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="form-section">
+      <div class="form-section-title">推しのこと</div>
+      <div class="field">
+        <label><span class="q-num">Q3</span>推しを最初に知ったきっかけ</label>
+        <textarea id="q3" placeholder=""></textarea>
+      </div>
+      <div class="field">
+        <label><span class="q-num">Q4</span>一番好きなところ、好きになった決め手</label>
+        <textarea id="q4" placeholder=""></textarea>
+      </div>
+      <div class="field">
+        <label><span class="q-num">Q5</span>一番「誇らしい」と感じた瞬間</label>
+        <textarea id="q5" placeholder=""></textarea>
+      </div>
+      <div class="field">
+        <label><span class="q-num">Q6</span>卒業を知ったとき、最初に浮かんだ言葉</label>
+        <textarea id="q6" placeholder=""></textarea>
+      </div>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="form-section">
+      <div class="form-section-title">今だから言えること</div>
+      <div class="field">
+        <label><span class="q-num">Q7</span>今だから好きだったと思う推しの"不完全さ"<span class="q-note">当時はうまく言えなかったけれど</span></label>
+        <textarea id="q7" placeholder=""></textarea>
+      </div>
+      <div class="field">
+        <label><span class="q-num">Q8</span>今だから伝えたい「ごめん」</label>
+        <textarea id="q8" placeholder=""></textarea>
+      </div>
+      <div class="field">
+        <label><span class="q-num">Q9</span>「ごめん」以外で本当は一番伝えたかった言葉</label>
+        <textarea id="q9" placeholder=""></textarea>
+      </div>
+    </div>
+
+    <!-- Section 4 -->
+    <div class="form-section">
+      <div class="form-section-title">推しが残してくれたもの</div>
+      <div class="field">
+        <label><span class="q-num">Q10</span>推しのおかげで一番変わったと思うところ</label>
+        <textarea id="q10" placeholder=""></textarea>
+      </div>
+      <div class="field">
+        <label><span class="q-num">Q11</span>「一生ありがとう」と思うこと</label>
+        <textarea id="q11" placeholder=""></textarea>
+      </div>
+      <div class="field">
+        <label><span class="q-num">Q12</span>今の自分から推しへの一言<span class="q-note">長文可</span></label>
+        <textarea id="q12" class="large" placeholder="全部ひっくるめて、今のあなたが推しに送りたい言葉"></textarea>
+      </div>
+    </div>
+
+    <button type="button" class="btn-preview" id="btnPreview">カードをプレビュー</button>
+  </form>
+
+  <!-- プレビューセクション（ボタン押下後に表示） -->
+  <div id="previewSection">
+    <p class="preview-label">空欄の設問はカードに表示されません</p>
+
+    <div class="card-wrapper">
+      <div id="card">
+        <div class="accent-bar"></div>
+
+        <div class="card-header">
+          <div class="c-label">推し卒業テンプレ</div>
+          <div class="c-title" id="cTitle">ありがとう</div>
+          <div class="c-to" id="cTo">To: —</div>
+        </div>
+
+        <div class="qa-list" id="qaList">
+
+          <div class="qa-item" id="qa-3">
+            <div class="q">Q3. 知ったきっかけ</div>
+            <div class="a" id="qa-3-a"></div>
+          </div>
+
+          <div class="qa-item" id="qa-4">
+            <div class="q">Q4. 一番好きなところ</div>
+            <div class="a" id="qa-4-a"></div>
+          </div>
+
+          <div class="qa-item" id="qa-5">
+            <div class="q">Q5. 一番誇らしかった瞬間</div>
+            <div class="a" id="qa-5-a"></div>
+          </div>
+
+          <div class="qa-item" id="qa-6">
+            <div class="q">Q6. 卒業を知ったとき最初に浮かんだ言葉</div>
+            <div class="a" id="qa-6-a"></div>
+          </div>
+
+          <div class="qa-group" id="qa-group-789">
+            <div class="qa-group-label">― 今だから言えること ―</div>
+            <div class="qa-item" id="qa-7">
+              <div class="q">Q7. 今だから好きだったと思う"不完全さ"</div>
+              <div class="a" id="qa-7-a"></div>
+            </div>
+            <div class="qa-item" id="qa-8">
+              <div class="q">Q8. 今だから伝えたい「ごめん」</div>
+              <div class="a" id="qa-8-a"></div>
+            </div>
+            <div class="qa-item" id="qa-9">
+              <div class="q">Q9. 「ごめん」以外で本当は一番伝えたかった言葉</div>
+              <div class="a" id="qa-9-a"></div>
+            </div>
+          </div>
+
+          <div class="qa-item" id="qa-10">
+            <div class="q">Q10. 推しのおかげで一番変わったところ</div>
+            <div class="a" id="qa-10-a"></div>
+          </div>
+
+          <div class="qa-item" id="qa-11">
+            <div class="q">Q11. 「一生ありがとう」と思うこと</div>
+            <div class="a" id="qa-11-a"></div>
+          </div>
+
+          <div class="qa-item" id="qa-12">
+            <div class="q">Q12. 今の自分から推しへの一言</div>
+            <div class="a" id="qa-12-a"></div>
+          </div>
+
+        </div>
+
+        <div class="card-footer">
+          <div class="c-from" id="cFrom">from —</div>
+          <div class="c-tag">#推し卒業テンプレ</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="statusMsg"></div>
+
+    <div class="action-btns">
+      <button class="btn-action btn-save" id="btnSave">画像を保存</button>
+      <button class="btn-action btn-copy" id="btnCopy">テキストをコピー</button>
+    </div>
+
+    <p class="to-verify"><a href="index.html">← ライブラリ検証ページ</a></p>
+  </div>
+
+</div>
+
+<!-- modern-screenshot (MIT) -->
+<script src="https://cdn.jsdelivr.net/npm/modern-screenshot@4.4.39/dist/index.js"></script>
+
+<script>
+// Q ラベル（カードと同じ短縮版）
+const Q_LABELS = {
+  3:  'Q3. 知ったきっかけ',
+  4:  'Q4. 一番好きなところ',
+  5:  'Q5. 一番誇らしかった瞬間',
+  6:  'Q6. 卒業を知ったとき最初に浮かんだ言葉',
+  7:  'Q7. 今だから好きだったと思う"不完全さ"',
+  8:  'Q8. 今だから伝えたい「ごめん」',
+  9:  'Q9. 「ごめん」以外で本当は一番伝えたかった言葉',
+  10: 'Q10. 推しのおかげで一番変わったところ',
+  11: 'Q11. 「一生ありがとう」と思うこと',
+  12: 'Q12. 今の自分から推しへの一言',
+};
+
+function getVal(n) {
+  return (document.getElementById(`q${n}`)?.value || '').trim();
+}
+
+function setStatus(msg, cls = '') {
+  const el = document.getElementById('statusMsg');
+  el.textContent = msg;
+  el.className = cls;
+}
+
+// ---- カード更新 ----
+function updateCard() {
+  const name = getVal(1);
+  const oshi = getVal(2);
+
+  // ヘッダ（textContent でXSS対策）
+  document.getElementById('cFrom').textContent = `from ${name || '—'}`;
+  document.getElementById('cTo').textContent   = `To: ${oshi || '—'}`;
+  document.getElementById('cTitle').textContent = oshi ? `ありがとう、${oshi}` : 'ありがとう';
+
+  // Q3-Q12 各項目：回答があれば表示、なければ非表示
+  for (const id of [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
+    const val = getVal(id);
+    const item = document.getElementById(`qa-${id}`);
+    item.hidden = !val;
+    if (val) {
+      document.getElementById(`qa-${id}-a`).textContent = val;
+    }
+  }
+
+  // Q7-8-9 グループ：3問すべて空なら非表示
+  document.getElementById('qa-group-789').hidden = !(getVal(7) || getVal(8) || getVal(9));
+}
+
+// ---- プレビューボタン ----
+document.getElementById('btnPreview').addEventListener('click', () => {
+  updateCard();
+  setStatus('');
+  const sec = document.getElementById('previewSection');
+  sec.classList.add('visible');
+  setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+});
+
+// ---- 画像を保存 ----
+document.getElementById('btnSave').addEventListener('click', async () => {
+  const btn = document.getElementById('btnSave');
+  btn.disabled = true;
+  setStatus('生成中...');
+
+  try {
+    if (typeof modernScreenshot === 'undefined') throw new Error('ライブラリが読み込まれていません');
+    const card  = document.getElementById('card');
+    const scale = 900 / card.offsetWidth; // 出力幅 900px 固定
+    if (document.fonts?.ready) await document.fonts.ready;
+
+    const dataUrl = await modernScreenshot.domToPng(card, { scale });
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = `推し卒業テンプレ_${getVal(2) || 'card'}.png`;
+    a.click();
+    setStatus('保存しました', 'ok');
+  } catch (e) {
+    setStatus(`エラー: ${e.message}`, 'err');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// ---- テキストをコピー ----
+document.getElementById('btnCopy').addEventListener('click', async () => {
+  const name = getVal(1);
+  const oshi = getVal(2);
+
+  const lines = ['推し卒業テンプレ'];
+  if (oshi) lines.push(`To: ${oshi}`);
+  if (name) lines.push(`from ${name}`);
+  lines.push('');
+
+  for (const [id, label] of Object.entries(Q_LABELS)) {
+    const val = getVal(Number(id));
+    if (val) {
+      lines.push(label);
+      lines.push(`→ ${val}`);
+      lines.push('');
+    }
+  }
+  lines.push('#推し卒業テンプレ');
+
+  try {
+    await navigator.clipboard.writeText(lines.join('\n'));
+    setStatus('テキストをコピーしました', 'ok');
+  } catch {
+    setStatus('コピーできませんでした（ブラウザの設定を確認してください）', 'err');
+  }
+});
+</script>
+</body>
+</html>
