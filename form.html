@@ -12,8 +12,9 @@
 
     body {
       font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
-      background: #f5f5f5;
-      color: #111;
+      background-color: #FAF7F2;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      color: #2A2420;
       min-height: 100vh;
     }
 
@@ -36,22 +37,13 @@
     }
     .site-header p {
       font-size: 13px;
-      color: #666;
+      color: #8C7E74;
       line-height: 1.7;
     }
 
     /* フォームセクション */
     .form-section {
       margin-bottom: 24px;
-    }
-    .form-section-title {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: #D8000D;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #f0c0c0;
-      margin-bottom: 14px;
     }
 
     .field {
@@ -60,30 +52,25 @@
     .field label {
       display: block;
       font-size: 12px;
-      color: #444;
+      color: #2A2420;
       margin-bottom: 5px;
       line-height: 1.5;
     }
-    .field label .q-num {
-      font-weight: 700;
-      color: #D8000D;
-      margin-right: 4px;
-    }
     .field label .q-note {
       font-size: 11px;
-      color: #999;
+      color: #8C7E74;
       margin-left: 4px;
     }
     .field input[type=text],
     .field textarea {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid #ddd;
+      border: 1px solid #C8B8B0;
       border-radius: 6px;
       font-size: 15px;
       font-family: inherit;
-      background: #fff;
-      color: #111;
+      background: #FFFCF8;
+      color: #2A2420;
       line-height: 1.5;
       resize: vertical;
       -webkit-appearance: none;
@@ -91,7 +78,7 @@
     .field input[type=text]:focus,
     .field textarea:focus {
       outline: none;
-      border-color: #D8000D;
+      border-color: #B04A4A;
     }
     .field textarea { min-height: 76px; }
     .field textarea.large { min-height: 108px; }
@@ -101,7 +88,7 @@
       display: block;
       width: 100%;
       padding: 15px;
-      background: #D8000D;
+      background: #B04A4A;
       color: #fff;
       border: none;
       border-radius: 8px;
@@ -111,7 +98,7 @@
       cursor: pointer;
       margin-bottom: 36px;
     }
-    .btn-preview:active { background: #b00009; }
+    .btn-preview:active { background: #8C3535; }
 
     /* プレビューセクション */
     #previewSection { display: none; }
@@ -119,7 +106,7 @@
 
     .preview-label {
       font-size: 12px;
-      color: #888;
+      color: #8C7E74;
       margin-bottom: 10px;
     }
 
@@ -133,19 +120,20 @@
     #card {
       width: 100%;
       max-width: 360px;
-      background: #fff;
-      border: 1px solid #ddd;
+      background: #FFFCF8;
+      border: 1px solid rgba(176, 74, 74, 0.15);
       border-radius: 12px;
       padding: 24px 20px 20px;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 2px 12px rgba(42, 36, 32, 0.08), 0 1px 3px rgba(42, 36, 32, 0.05);
     }
 
     .accent-bar {
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 4px;
-      background: #D8000D;
+      background: #B04A4A;
       border-radius: 12px 12px 0 0;
     }
 
@@ -156,19 +144,19 @@
     .card-header .c-label {
       font-size: 9px;
       letter-spacing: 0.15em;
-      color: #888;
+      color: #8C7E74;
       margin-bottom: 3px;
     }
     .card-header .c-title {
       font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
       font-size: 17px;
       font-weight: 700;
-      color: #111;
+      color: #2A2420;
       line-height: 1.3;
     }
     .card-header .c-to {
       font-size: 11px;
-      color: #D8000D;
+      color: #B04A4A;
       margin-top: 3px;
       font-weight: 700;
     }
@@ -181,29 +169,29 @@
 
     .qa-item .q {
       font-size: 7.5px;
-      letter-spacing: 0.08em;
-      color: #999;
+      letter-spacing: 0.1em;
+      color: #8C7E74;
       margin-bottom: 2px;
     }
     .qa-item .a {
       font-size: 10px;
-      color: #111;
+      color: #2A2420;
       line-height: 1.5;
-      border-left: 2px solid #D8000D;
+      border-left: 2px solid #B04A4A;
       padding-left: 6px;
     }
 
-    /* Q7-8 グループ */
+    /* Q4-5 グループ */
     .qa-group {
-      border: 1px solid #f0c0c0;
+      border: 1px solid #D4C5BE;
       border-radius: 5px;
       padding: 7px 7px 5px;
-      background: #fff8f8;
+      background: #F5EFE8;
     }
     .qa-group-label {
       font-size: 7px;
       letter-spacing: 0.1em;
-      color: #D8000D;
+      color: #B04A4A;
       font-weight: 700;
       margin-bottom: 5px;
     }
@@ -215,19 +203,19 @@
       justify-content: space-between;
       align-items: flex-end;
     }
-    .card-footer .c-from { font-size: 10px; color: #555; }
-    .card-footer .c-tag  { font-size: 8px; color: #aaa; letter-spacing: 0.05em; }
+    .card-footer .c-from { font-size: 10px; color: #8C7E74; }
+    .card-footer .c-tag  { font-size: 8px; color: #8C7E74; letter-spacing: 0.05em; }
 
     /* ---- アクションボタン ---- */
     #statusMsg {
       font-size: 12px;
-      color: #666;
+      color: #8C7E74;
       text-align: center;
       min-height: 16px;
       margin-bottom: 10px;
     }
     #statusMsg.ok  { color: #2a7d2a; }
-    #statusMsg.err { color: #D8000D; }
+    #statusMsg.err { color: #B04A4A; }
 
     .action-btns {
       display: flex;
@@ -245,14 +233,14 @@
       cursor: pointer;
       -webkit-appearance: none;
     }
-    .btn-save { background: #111; color: #fff; }
-    .btn-save:active { background: #333; }
-    .btn-copy { background: #fff; color: #111; border: 1.5px solid #ccc; }
-    .btn-copy:active { background: #f0f0f0; }
+    .btn-save { background: #2A2420; color: #fff; }
+    .btn-save:active { background: #3D3430; }
+    .btn-copy { background: #FFFCF8; color: #2A2420; border: 1.5px solid #C8B8B0; }
+    .btn-copy:active { background: #F0E8E0; }
     .btn-action:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .to-verify { font-size: 11px; color: #aaa; text-align: center; }
-    .to-verify a { color: #aaa; }
+    .to-verify { font-size: 11px; color: #8C7E74; text-align: center; }
+    .to-verify a { color: #8C7E74; }
   </style>
 </head>
 <body>
@@ -283,15 +271,15 @@
     <!-- Q1-Q3 -->
     <div class="form-section">
       <div class="field">
-        <label><span class="q-num">Q1</span>推しを最初に知ったきっかけ</label>
+        <label>推しを最初に知ったきっかけ</label>
         <textarea id="q1" placeholder=""></textarea>
       </div>
       <div class="field">
-        <label><span class="q-num">Q2</span>推しが一番輝いて見えた、あの瞬間</label>
+        <label>推しが一番輝いて見えた、あの瞬間</label>
         <textarea id="q2" placeholder=""></textarea>
       </div>
       <div class="field">
-        <label><span class="q-num">Q3</span>あの知らせを受けたとき、最初に浮かんだ言葉</label>
+        <label>あの知らせを受けたとき、最初に浮かんだ言葉</label>
         <textarea id="q3" placeholder=""></textarea>
       </div>
     </div>
@@ -299,11 +287,11 @@
     <!-- Q4-Q5 -->
     <div class="form-section">
       <div class="field">
-        <label><span class="q-num">Q4</span>今だから好きだったと思う推しの"不完全さ"<span class="q-note">当時はうまく言えなかったけれど</span></label>
+        <label>今だから好きだったと思う推しの"不完全さ"<span class="q-note">当時はうまく言えなかったけれど</span></label>
         <textarea id="q4" placeholder=""></textarea>
       </div>
       <div class="field">
-        <label><span class="q-num">Q5</span>今だから伝えたい「ごめん」</label>
+        <label>今だから伝えたい「ごめん」</label>
         <textarea id="q5" placeholder=""></textarea>
       </div>
     </div>
@@ -311,11 +299,11 @@
     <!-- Q6-Q7 -->
     <div class="form-section">
       <div class="field">
-        <label><span class="q-num">Q6</span>推しのおかげで一番変わったと思うところ</label>
+        <label>推しのおかげで一番変わったと思うところ</label>
         <textarea id="q6" placeholder=""></textarea>
       </div>
       <div class="field">
-        <label><span class="q-num">Q7</span>推しから受け取ったもの全部ひっくるめて、今のあなたが伝えたい言葉<span class="q-note">長文可</span></label>
+        <label>推しから受け取ったもの全部ひっくるめて、今のあなたが伝えたい言葉<span class="q-note">長文可</span></label>
         <textarea id="q7" class="large" placeholder="推しから受け取ったもの全部ひっくるめて、今のあなたが伝えたい言葉"></textarea>
       </div>
     </div>
@@ -340,39 +328,39 @@
         <div class="qa-list" id="qaList">
 
           <div class="qa-item" id="qa-1">
-            <div class="q">Q1. 知ったきっかけ</div>
+            <div class="q">知ったきっかけ</div>
             <div class="a" id="qa-1-a"></div>
           </div>
 
           <div class="qa-item" id="qa-2">
-            <div class="q">Q2. 推しが一番輝いて見えた、あの瞬間</div>
+            <div class="q">推しが一番輝いて見えた、あの瞬間</div>
             <div class="a" id="qa-2-a"></div>
           </div>
 
           <div class="qa-item" id="qa-3">
-            <div class="q">Q3. あの知らせを受けたとき、最初に浮かんだ言葉</div>
+            <div class="q">あの知らせを受けたとき、最初に浮かんだ言葉</div>
             <div class="a" id="qa-3-a"></div>
           </div>
 
           <div class="qa-group" id="qa-group-45">
             <div class="qa-group-label">― 今だから言えること ―</div>
             <div class="qa-item" id="qa-4">
-              <div class="q">Q4. 今だから好きだったと思う"不完全さ"</div>
+              <div class="q">今だから好きだったと思う"不完全さ"</div>
               <div class="a" id="qa-4-a"></div>
             </div>
             <div class="qa-item" id="qa-5">
-              <div class="q">Q5. 今だから伝えたい「ごめん」</div>
+              <div class="q">今だから伝えたい「ごめん」</div>
               <div class="a" id="qa-5-a"></div>
             </div>
           </div>
 
           <div class="qa-item" id="qa-6">
-            <div class="q">Q6. 推しのおかげで一番変わったところ</div>
+            <div class="q">推しのおかげで一番変わったところ</div>
             <div class="a" id="qa-6-a"></div>
           </div>
 
           <div class="qa-item" id="qa-7">
-            <div class="q">Q7. 受け取ったもの全部ひっくるめて伝えたい言葉</div>
+            <div class="q">受け取ったもの全部ひっくるめて伝えたい言葉</div>
             <div class="a" id="qa-7-a"></div>
           </div>
 
@@ -403,13 +391,13 @@
 <script>
 // Q ラベル（テキストコピー用）
 const Q_LABELS = {
-  1: 'Q1. 知ったきっかけ',
-  2: 'Q2. 推しが一番輝いて見えた、あの瞬間',
-  3: 'Q3. あの知らせを受けたとき、最初に浮かんだ言葉',
-  4: 'Q4. 今だから好きだったと思う"不完全さ"',
-  5: 'Q5. 今だから伝えたい「ごめん」',
-  6: 'Q6. 推しのおかげで一番変わったところ',
-  7: 'Q7. 受け取ったもの全部ひっくるめて伝えたい言葉',
+  1: '知ったきっかけ',
+  2: '推しが一番輝いて見えた、あの瞬間',
+  3: 'あの知らせを受けたとき、最初に浮かんだ言葉',
+  4: '今だから好きだったと思う"不完全さ"',
+  5: '今だから伝えたい「ごめん」',
+  6: '推しのおかげで一番変わったところ',
+  7: '受け取ったもの全部ひっくるめて伝えたい言葉',
 };
 
 function getVal(id) {
