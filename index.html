@@ -75,17 +75,17 @@
 
     #card {
       width: 375px;   /* プレビュー表示幅（実際の出力幅はscaleで決まる） */
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 2 / 3;
       background: #fff;
       border: 1px solid #ddd;
       border-radius: 12px;
       padding: 28px 24px;
       position: relative;
-      /* 密度確認のため overflow: visible（3:4 境界を超えた分が見える） */
+      /* 密度確認のため overflow: visible（2:3 境界を超えた分が見える） */
       overflow: visible;
     }
 
-    /* 3:4 境界を示す赤破線（オーバーフロー確認用） */
+    /* 2:3 境界を示す赤破線（オーバーフロー確認用） */
     #card::after {
       content: '';
       position: absolute;
@@ -199,9 +199,9 @@
 <div class="controls">
   <label>出力サイズ:
     <select id="sizeSelect">
-      <option value="1200">1200×1600px（3:4）</option>
-      <option value="900" selected>900×1200px（3:4）</option>
-      <option value="600">600×800px（3:4）</option>
+      <option value="1200">1200×1800px（2:3）</option>
+      <option value="900" selected>900×1350px（2:3）</option>
+      <option value="600">600×900px（2:3）</option>
     </select>
   </label>
   <label>フォント:
@@ -344,7 +344,7 @@ function getScale() {
 
 function getOutputSize() {
   const px = parseInt(document.getElementById('sizeSelect').value);
-  return { w: px, h: Math.round(px * 4 / 3) };
+  return { w: px, h: Math.round(px * 3 / 2) };
 }
 
 function showResult(name, dataUrl, ms) {
@@ -378,7 +378,7 @@ function checkDensity() {
   const header = document.querySelector('.card-header');
   const footer = document.querySelector('.card-footer');
 
-  const cardH = card.offsetHeight; // 3:4 aspect-ratio の高さ
+  const cardH = card.offsetHeight; // 2:3 aspect-ratio の高さ
   const headerH = header.offsetHeight;
   const qaH = qaList.scrollHeight; // 実際のコンテンツ高さ
   const footerH = 28; // フッタ推定（absolute配置のため）
@@ -390,7 +390,7 @@ function checkDensity() {
   const overflow = qaH - available;
 
   addLog('=== 密度チェック ===', 'info');
-  addLog(`カード高さ（3:4）: ${cardH}px`, 'info');
+  addLog(`カード高さ（2:3）: ${cardH}px`, 'info');
   addLog(`ヘッダ高さ: ${headerH}px, パディング縦: ${paddingV}px`, 'info');
   addLog(`フッタ確保: ${qaToFooter}px, ヘッダgap: ${headerGap}px`, 'info');
   addLog(`QA利用可能高さ: ${available}px`, 'info');
