@@ -193,7 +193,7 @@
       padding-left: 6px;
     }
 
-    /* Q7-8-9 グループ */
+    /* Q7-8 グループ */
     .qa-group {
       border: 1px solid #f0c0c0;
       border-radius: 5px;
@@ -262,7 +262,7 @@
   <!-- ヘッダ -->
   <header class="site-header">
     <h1>推し卒業テンプレ</h1>
-    <p>去りゆく推しへの本音を書く 12問。<br>全部答えなくても OK・ガチでもネタ混ぜでもどうぞ。</p>
+    <p>去りゆく推しへの本音を書く 9問。<br>全部答えなくても OK・ガチでもネタ混ぜでもどうぞ。</p>
   </header>
 
   <!-- フォーム -->
@@ -289,10 +289,6 @@
         <textarea id="q3" placeholder=""></textarea>
       </div>
       <div class="field">
-        <label><span class="q-num">Q4</span>一番好きなところ、好きになった決め手</label>
-        <textarea id="q4" placeholder=""></textarea>
-      </div>
-      <div class="field">
         <label><span class="q-num">Q5</span>一番「誇らしい」と感じた瞬間</label>
         <textarea id="q5" placeholder=""></textarea>
       </div>
@@ -313,10 +309,6 @@
         <label><span class="q-num">Q8</span>今だから伝えたい「ごめん」</label>
         <textarea id="q8" placeholder=""></textarea>
       </div>
-      <div class="field">
-        <label><span class="q-num">Q9</span>「ごめん」以外で本当は一番伝えたかった言葉</label>
-        <textarea id="q9" placeholder=""></textarea>
-      </div>
     </div>
 
     <!-- Section 4 -->
@@ -327,12 +319,8 @@
         <textarea id="q10" placeholder=""></textarea>
       </div>
       <div class="field">
-        <label><span class="q-num">Q11</span>「一生ありがとう」と思うこと</label>
-        <textarea id="q11" placeholder=""></textarea>
-      </div>
-      <div class="field">
-        <label><span class="q-num">Q12</span>今の自分から推しへの一言<span class="q-note">長文可</span></label>
-        <textarea id="q12" class="large" placeholder="全部ひっくるめて、今のあなたが推しに送りたい言葉"></textarea>
+        <label><span class="q-num">Q12</span>推しから受け取ったもの全部ひっくるめて、今のあなたが伝えたい言葉<span class="q-note">長文可</span></label>
+        <textarea id="q12" class="large" placeholder="推しから受け取ったもの全部ひっくるめて、今のあなたが伝えたい言葉"></textarea>
       </div>
     </div>
 
@@ -360,11 +348,6 @@
             <div class="a" id="qa-3-a"></div>
           </div>
 
-          <div class="qa-item" id="qa-4">
-            <div class="q">Q4. 一番好きなところ</div>
-            <div class="a" id="qa-4-a"></div>
-          </div>
-
           <div class="qa-item" id="qa-5">
             <div class="q">Q5. 一番誇らしかった瞬間</div>
             <div class="a" id="qa-5-a"></div>
@@ -375,7 +358,7 @@
             <div class="a" id="qa-6-a"></div>
           </div>
 
-          <div class="qa-group" id="qa-group-789">
+          <div class="qa-group" id="qa-group-78">
             <div class="qa-group-label">― 今だから言えること ―</div>
             <div class="qa-item" id="qa-7">
               <div class="q">Q7. 今だから好きだったと思う"不完全さ"</div>
@@ -385,10 +368,6 @@
               <div class="q">Q8. 今だから伝えたい「ごめん」</div>
               <div class="a" id="qa-8-a"></div>
             </div>
-            <div class="qa-item" id="qa-9">
-              <div class="q">Q9. 「ごめん」以外で本当は一番伝えたかった言葉</div>
-              <div class="a" id="qa-9-a"></div>
-            </div>
           </div>
 
           <div class="qa-item" id="qa-10">
@@ -396,13 +375,8 @@
             <div class="a" id="qa-10-a"></div>
           </div>
 
-          <div class="qa-item" id="qa-11">
-            <div class="q">Q11. 「一生ありがとう」と思うこと</div>
-            <div class="a" id="qa-11-a"></div>
-          </div>
-
           <div class="qa-item" id="qa-12">
-            <div class="q">Q12. 今の自分から推しへの一言</div>
+            <div class="q">Q12. 受け取ったもの全部ひっくるめて伝えたい言葉</div>
             <div class="a" id="qa-12-a"></div>
           </div>
 
@@ -434,15 +408,12 @@
 // Q ラベル（カードと同じ短縮版）
 const Q_LABELS = {
   3:  'Q3. 知ったきっかけ',
-  4:  'Q4. 一番好きなところ',
   5:  'Q5. 一番誇らしかった瞬間',
   6:  'Q6. 卒業を知ったとき最初に浮かんだ言葉',
   7:  'Q7. 今だから好きだったと思う"不完全さ"',
   8:  'Q8. 今だから伝えたい「ごめん」',
-  9:  'Q9. 「ごめん」以外で本当は一番伝えたかった言葉',
   10: 'Q10. 推しのおかげで一番変わったところ',
-  11: 'Q11. 「一生ありがとう」と思うこと',
-  12: 'Q12. 今の自分から推しへの一言',
+  12: 'Q12. 受け取ったもの全部ひっくるめて伝えたい言葉',
 };
 
 function getVal(n) {
@@ -465,8 +436,8 @@ function updateCard() {
   document.getElementById('cTo').textContent   = `To: ${oshi || '—'}`;
   document.getElementById('cTitle').textContent = oshi ? `ありがとう、${oshi}` : 'ありがとう';
 
-  // Q3-Q12 各項目：回答があれば表示、なければ非表示
-  for (const id of [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
+  // 各項目：回答があれば表示、なければ非表示
+  for (const id of [3, 5, 6, 7, 8, 10, 12]) {
     const val = getVal(id);
     const item = document.getElementById(`qa-${id}`);
     item.hidden = !val;
@@ -475,8 +446,8 @@ function updateCard() {
     }
   }
 
-  // Q7-8-9 グループ：3問すべて空なら非表示
-  document.getElementById('qa-group-789').hidden = !(getVal(7) || getVal(8) || getVal(9));
+  // Q7-8 グループ：2問すべて空なら非表示
+  document.getElementById('qa-group-78').hidden = !(getVal(7) || getVal(8));
 }
 
 // ---- プレビューボタン ----
