@@ -3,494 +3,408 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>画像化ライブラリ検証</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <title>推し卒業テンプレ</title>
+  <!-- Bunny Fonts: Google Fonts の代替（IP送信なし・SIL OFL） -->
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=noto-sans-jp:400,700|noto-serif-jp:400,700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Noto Sans JP', sans-serif;
-      background: #f5f5f5;
-      padding: 16px;
+      font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+      background-color: #FAF7F2;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      color: #2A2420;
+      min-height: 100vh;
     }
 
-    h1 { font-size: 18px; margin-bottom: 16px; }
-
-    /* コントロールパネル */
-    .controls {
-      background: #fff;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
+    /* 2カラムレイアウト（wide時） */
+    .layout {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
     }
-    .controls label { font-size: 13px; font-weight: 700; }
-    .controls select, .controls input[type=range] { font-size: 13px; }
-
-    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    button {
-      padding: 10px 18px;
-      border: none;
-      border-radius: 6px;
-      font-size: 14px;
-      font-family: inherit;
-      cursor: pointer;
-      background: #333;
-      color: #fff;
+    @media (min-width: 700px) {
+      .layout {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+      .col-preview {
+        position: sticky;
+        top: 24px;
+      }
     }
-    button:hover { background: #555; }
-    button:disabled { background: #aaa; cursor: not-allowed; }
-    button.active { background: #D8000D; }
 
-    /* 結果ログ */
-    #log {
-      background: #1e1e1e;
-      color: #ccc;
-      font-family: monospace;
+    /* フォームセクション */
+    .form-section {
+      margin-bottom: 24px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
       font-size: 12px;
-      padding: 12px;
-      border-radius: 6px;
-      margin-bottom: 20px;
-      min-height: 60px;
-      white-space: pre-wrap;
+      color: #2A2420;
+      margin-bottom: 5px;
+      line-height: 1.5;
     }
-    #log .ok  { color: #6fdc6f; }
-    #log .err { color: #ff6b6b; }
-    #log .info { color: #87ceeb; }
+    .field label .q-note {
+      font-size: 11px;
+      color: #8C7E74;
+      margin-left: 4px;
+    }
+    .field input[type=text],
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #C8B8B0;
+      border-radius: 6px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #FFFCF8;
+      color: #2A2420;
+      line-height: 1.5;
+      resize: vertical;
+      -webkit-appearance: none;
+    }
+    .field input[type=text]:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: #B04A4A;
+    }
+    .field textarea { min-height: 76px; }
+    .field textarea.large { min-height: 108px; }
 
-    /* カード本体（画像化対象） */
+    /* ---- カード ---- */
     .card-wrapper {
       display: flex;
       justify-content: center;
-      margin-bottom: 20px;
-      /* オーバーフロー確認用：カード境界を破線で示す */
-      position: relative;
+      margin-bottom: 14px;
     }
 
     #card {
-      width: 375px;   /* プレビュー表示幅（実際の出力幅はscaleで決まる） */
-      aspect-ratio: 2 / 3;
-      background: #fff;
-      border: 1px solid #ddd;
+      width: 100%;
+      max-width: 360px;
+      background: #FFFCF8;
+      border: 1px solid rgba(176, 74, 74, 0.15);
       border-radius: 12px;
-      padding: 28px 24px;
+      padding: 24px 20px 20px;
       position: relative;
-      /* 密度確認のため overflow: visible（2:3 境界を超えた分が見える） */
-      overflow: visible;
-    }
-
-    /* 2:3 境界を示す赤破線（オーバーフロー確認用） */
-    #card::after {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      bottom: 0;
-      border: 2px dashed rgba(216, 0, 13, 0.25);
-      border-radius: 12px;
-      pointer-events: none;
-    }
-
-    .card-header {
-      text-align: center;
-      margin-bottom: 16px;
-    }
-    .card-header .label {
-      font-size: 10px;
-      letter-spacing: 0.15em;
-      color: #888;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-    .card-header .title {
-      font-family: 'Noto Serif JP', serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: #111;
-      line-height: 1.3;
-    }
-    .card-header .to {
-      font-size: 12px;
-      color: #D8000D;
-      margin-top: 4px;
-      font-weight: 700;
-    }
-
-    .qa-list { display: flex; flex-direction: column; gap: 9px; }
-
-    .qa-item {}
-    .qa-item .q {
-      font-size: 9px;
-      letter-spacing: 0.1em;
-      color: #888;
-      margin-bottom: 2px;
-    }
-    .qa-item .a {
-      font-size: 11px;
-      color: #111;
-      line-height: 1.5;
-      border-left: 2px solid #D8000D;
-      padding-left: 7px;
-    }
-
-    /* Q7-8-9 三連コンボ グルーピング */
-    .qa-group {
-      border: 1px solid #f0c0c0;
-      border-radius: 6px;
-      padding: 8px 8px 6px;
-      background: #fff8f8;
-    }
-    .qa-group-label {
-      font-size: 8px;
-      letter-spacing: 0.12em;
-      color: #D8000D;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .qa-group .qa-item + .qa-item {
-      margin-top: 7px;
-    }
-
-    .card-footer {
-      position: absolute;
-      bottom: 16px;
-      left: 24px;
-      right: 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-    }
-    .card-footer .from {
-      font-size: 11px;
-      color: #555;
-    }
-    .card-footer .tag {
-      font-size: 9px;
-      color: #aaa;
-      letter-spacing: 0.05em;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(42, 36, 32, 0.08), 0 1px 3px rgba(42, 36, 32, 0.05);
     }
 
     .accent-bar {
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 4px;
-      background: #D8000D;
+      background: #B04A4A;
       border-radius: 12px 12px 0 0;
     }
 
-    /* 出力画像表示 */
-    #output { display: flex; flex-wrap: wrap; gap: 16px; }
-    .result-item { text-align: center; }
-    .result-item h3 { font-size: 12px; margin-bottom: 6px; color: #444; }
-    .result-item img { max-width: 300px; border: 1px solid #ccc; border-radius: 6px; display: block; }
-    .result-item a { font-size: 12px; display: block; margin-top: 4px; color: #0066cc; }
+    .card-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .card-header .c-meta {
+      font-size: 10px;
+      color: #8C7E74;
+      margin-bottom: 5px;
+      letter-spacing: 0.04em;
+    }
+    .card-header .c-title {
+      font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #2A2420;
+      line-height: 1.3;
+    }
+
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .qa-item .q {
+      font-size: 7.5px;
+      letter-spacing: 0.1em;
+      color: #8C7E74;
+      margin-bottom: 2px;
+    }
+    .qa-item .a {
+      font-size: 10px;
+      color: #2A2420;
+      line-height: 1.5;
+      border-left: 2px solid #B04A4A;
+      padding-left: 6px;
+    }
+
+    /* ---- アクションボタン ---- */
+    #statusMsg {
+      font-size: 12px;
+      color: #8C7E74;
+      text-align: center;
+      min-height: 16px;
+      margin-bottom: 10px;
+    }
+    #statusMsg.ok  { color: #2a7d2a; }
+    #statusMsg.err { color: #B04A4A; }
+
+    .action-btns {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .btn-action {
+      flex: 1;
+      padding: 13px 8px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      -webkit-appearance: none;
+    }
+    .btn-save { background: #2A2420; color: #fff; }
+    .btn-save:active { background: #3D3430; }
+    .btn-copy { background: #FFFCF8; color: #2A2420; border: 1.5px solid #C8B8B0; }
+    .btn-copy:active { background: #F0E8E0; }
+    .btn-action:disabled { opacity: 0.45; cursor: not-allowed; }
   </style>
 </head>
 <body>
 
-<h1>画像化ライブラリ検証（12問構成）</h1>
+<div class="layout">
 
-<!-- コントロール -->
-<div class="controls">
-  <label>出力サイズ:
-    <select id="sizeSelect">
-      <option value="1200">1200×1800px（2:3）</option>
-      <option value="900" selected>900×1350px（2:3）</option>
-      <option value="600">600×900px（2:3）</option>
-    </select>
-  </label>
-  <label>フォント:
-    <select id="fontSelect">
-      <option value="sans">Noto Sans JP</option>
-      <option value="serif">Noto Serif JP</option>
-    </select>
-  </label>
-</div>
+  <!-- 左列: フォーム -->
+  <div class="col-form">
+    <form id="mainForm" novalidate>
 
-<!-- ボタン -->
-<div class="btn-group">
-  <button id="btnHti">html-to-image</button>
-  <button id="btnH2c">html2canvas</button>
-  <button id="btnMs">modern-screenshot</button>
-  <button id="btnAll">3つ全部まとめて</button>
-  <button id="btnDensity">密度チェック</button>
-  <button id="btnClear">ログ消去</button>
-</div>
+      <!-- 名前 -->
+      <div class="form-section">
+        <div class="field">
+          <label>あなたの名前<span class="q-note">ハンドルネーム可</span></label>
+          <input type="text" id="name" maxlength="40" placeholder="例：えいけん">
+        </div>
+        <div class="field">
+          <label>推しの名前</label>
+          <input type="text" id="oshi" maxlength="40" placeholder="例：◯◯◯">
+        </div>
+      </div>
 
-<!-- ログ -->
-<pre id="log"><span class="info">ボタンを押すと検証開始 / 「密度チェック」でレイアウト余白を確認</span></pre>
+      <!-- Q1-Q3 -->
+      <div class="form-section">
+        <div class="field">
+          <label>推しを最初に知ったきっかけ</label>
+          <textarea id="q1"></textarea>
+        </div>
+        <div class="field">
+          <label>推しが一番輝いて見えた、あの瞬間</label>
+          <textarea id="q2"></textarea>
+        </div>
+        <div class="field">
+          <label>あの知らせを受けたとき、最初に浮かんだ言葉</label>
+          <textarea id="q3"></textarea>
+        </div>
+      </div>
 
-<!-- カードプレビュー -->
-<div class="card-wrapper">
-  <div id="card">
-    <div class="accent-bar" id="accentBar"></div>
+      <!-- Q4-Q5 -->
+      <div class="form-section">
+        <div class="field">
+          <label>今だから好きだったと思う推しの"不完全さ"<span class="q-note">当時はうまく言えなかったけれど</span></label>
+          <textarea id="q4"></textarea>
+        </div>
+        <div class="field">
+          <label>今だから伝えたい「ごめん」</label>
+          <textarea id="q5"></textarea>
+        </div>
+      </div>
 
-    <!-- ヘッダ：Q1（あなたの名前）＋ Q2（推しの名前）を統合 -->
-    <div class="card-header">
-      <div class="label">推し卒業テンプレ</div>
-      <div class="title" id="cardTitle">ありがとう、16年間</div>
-      <div class="to" id="cardTo">To: ◯◯◯</div>
+      <!-- Q6-Q7 -->
+      <div class="form-section">
+        <div class="field">
+          <label>推しのおかげで一番変わったと思うところ</label>
+          <textarea id="q6"></textarea>
+        </div>
+        <div class="field">
+          <label>推しから受け取ったもの全部ひっくるめて、今のあなたが伝えたい言葉<span class="q-note">長文可</span></label>
+          <textarea id="q7" class="large" placeholder="推しから受け取ったもの全部ひっくるめて、今のあなたが伝えたい言葉"></textarea>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- 右列: カードプレビュー（常時表示） -->
+  <div class="col-preview">
+    <div class="card-wrapper">
+      <div id="card">
+        <div class="accent-bar"></div>
+
+        <div class="card-header">
+          <div class="c-meta" id="cMeta">— → —</div>
+          <div class="c-title" id="cTitle">ありがとう</div>
+        </div>
+
+        <div class="qa-list" id="qaList">
+
+          <div class="qa-item" id="qa-1">
+            <div class="q">知ったきっかけ</div>
+            <div class="a" id="qa-1-a"></div>
+          </div>
+
+          <div class="qa-item" id="qa-2">
+            <div class="q">推しが一番輝いて見えた、あの瞬間</div>
+            <div class="a" id="qa-2-a"></div>
+          </div>
+
+          <div class="qa-item" id="qa-3">
+            <div class="q">あの知らせを受けたとき、最初に浮かんだ言葉</div>
+            <div class="a" id="qa-3-a"></div>
+          </div>
+
+          <div class="qa-item" id="qa-4">
+            <div class="q">今だから好きだったと思う"不完全さ"</div>
+            <div class="a" id="qa-4-a"></div>
+          </div>
+
+          <div class="qa-item" id="qa-5">
+            <div class="q">今だから伝えたい「ごめん」</div>
+            <div class="a" id="qa-5-a"></div>
+          </div>
+
+          <div class="qa-item" id="qa-6">
+            <div class="q">推しのおかげで一番変わったところ</div>
+            <div class="a" id="qa-6-a"></div>
+          </div>
+
+          <div class="qa-item" id="qa-7">
+            <div class="q">受け取ったもの全部ひっくるめて伝えたい言葉</div>
+            <div class="a" id="qa-7-a"></div>
+          </div>
+
+        </div>
+      </div>
     </div>
 
-    <!-- QA リスト：Q3〜Q12（10問） -->
-    <div class="qa-list" id="qaList">
+    <div id="statusMsg"></div>
 
-      <!-- Q3 -->
-      <div class="qa-item">
-        <div class="q">Q3. 推しを最初に知ったきっかけ</div>
-        <div class="a">友達に教えてもらったのがきっかけで、初めてライブを見た瞬間に全部持っていかれました。</div>
-      </div>
-
-      <!-- Q4 -->
-      <div class="qa-item">
-        <div class="q">Q4. 一番好きなところ、好きになった決め手</div>
-        <div class="a">どんな場面でも全力で、でも抜いているように見せない器用さ。あとたまに見せる不思議な間。</div>
-      </div>
-
-      <!-- Q5 -->
-      <div class="qa-item">
-        <div class="q">Q5. 一番「誇らしい」と感じた瞬間</div>
-        <div class="a">大きなフェスで初めてトリをやった夜。前の列の知らない人と一緒に泣いてたのを覚えています。</div>
-      </div>
-
-      <!-- Q6 -->
-      <div class="qa-item">
-        <div class="q">Q6. 卒業を知ったとき、最初に浮かんだ言葉</div>
-        <div class="a">「そうか」でした。なんか、ちゃんとわかってたんだと思う。</div>
-      </div>
-
-      <!-- Q7-8-9 三連コンボ：今だから言えること -->
-      <div class="qa-group">
-        <div class="qa-group-label">― 今だから言えること ―</div>
-
-        <!-- Q7 -->
-        <div class="qa-item">
-          <div class="q">Q7. 今だから好きだったと思う"不完全さ"</div>
-          <div class="a">MCで言葉に詰まるところ。当時は「もっとうまく喋ってほしい」と思ってたけど、今は一番好きなシーンです。</div>
-        </div>
-
-        <!-- Q8 -->
-        <div class="qa-item">
-          <div class="q">Q8. 今だから伝えたい「ごめん」</div>
-          <div class="a">あの日の現場、行けばよかったとずっと思ってます。体調不良を言い訳にしたことを後悔してます。</div>
-        </div>
-
-        <!-- Q9 -->
-        <div class="qa-item">
-          <div class="q">Q9. 「ごめん」以外で本当は一番伝えたかった言葉</div>
-          <div class="a">ずっとそこにいてほしかった。本当はただそれだけ。</div>
-        </div>
-      </div>
-
-      <!-- Q10 -->
-      <div class="qa-item">
-        <div class="q">Q10. 推しのおかげで一番変わったと思うところ</div>
-        <div class="a">ちゃんと終わりを惜しめるようになりました。好きなものが終わるのが怖くて、最後の方は目をそらしてたので。</div>
-      </div>
-
-      <!-- Q11 -->
-      <div class="qa-item">
-        <div class="q">Q11. 「一生ありがとう」と思うこと</div>
-        <div class="a">「どんな状況でも全力でいい」って思えたこと。それだけで今の自分が変わりました。</div>
-      </div>
-
-      <!-- Q12 -->
-      <div class="qa-item">
-        <div class="q">Q12. 今の自分から推しへの一言（長文可）</div>
-        <div class="a">一度だけ、ライブ終わりに近くで見た笑顔をずっと覚えています。あの笑顔が「全部よかった」と教えてくれた気がして、それ以来なんとなく大事なことはちゃんと顔を上げて受け取るようにしています。本当にありがとう。あなたのことを一生好きでいます。</div>
-      </div>
-
-    </div>
-
-    <!-- フッタ：Q1（from）を統合 -->
-    <div class="card-footer">
-      <div class="from" id="cardFrom">from えいけん</div>
-      <div class="tag">#推し卒業テンプレ</div>
+    <div class="action-btns">
+      <button class="btn-action btn-save" id="btnSave">画像を保存</button>
+      <button class="btn-action btn-copy" id="btnCopy">テキストをコピー</button>
     </div>
   </div>
+
 </div>
 
-<!-- 出力画像 -->
-<div id="output"></div>
-
-<!-- ライブラリ読み込み -->
-<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<!-- modern-screenshot: 4.4.20/dist/index.global.js は 404。4.4.39/dist/index.js (UMD) に修正 -->
+<!-- modern-screenshot (MIT) -->
 <script src="https://cdn.jsdelivr.net/npm/modern-screenshot@4.4.39/dist/index.js"></script>
 
 <script>
-const log = document.getElementById('log');
-const output = document.getElementById('output');
+// Q ラベル（テキストコピー用）
+const Q_LABELS = {
+  1: '知ったきっかけ',
+  2: '推しが一番輝いて見えた、あの瞬間',
+  3: 'あの知らせを受けたとき、最初に浮かんだ言葉',
+  4: '今だから好きだったと思う"不完全さ"',
+  5: '今だから伝えたい「ごめん」',
+  6: '推しのおかげで一番変わったところ',
+  7: '受け取ったもの全部ひっくるめて伝えたい言葉',
+};
 
-function addLog(msg, cls = '') {
-  const span = document.createElement('span');
-  if (cls) span.className = cls;
-  span.textContent = msg + '\n';
-  log.appendChild(span);
-  log.scrollTop = log.scrollHeight;
+function getVal(id) {
+  return (document.getElementById(id)?.value || '').trim();
 }
 
-function getScale() {
-  const px = parseInt(document.getElementById('sizeSelect').value);
-  const cardW = document.getElementById('card').offsetWidth;
-  return px / cardW;
+function setStatus(msg, cls = '') {
+  const el = document.getElementById('statusMsg');
+  el.textContent = msg;
+  el.className = cls;
 }
 
-function getOutputSize() {
-  const px = parseInt(document.getElementById('sizeSelect').value);
-  return { w: px, h: Math.round(px * 3 / 2) };
-}
+// ---- カード更新 ----
+function updateCard() {
+  const name = getVal('name');
+  const oshi = getVal('oshi');
 
-function showResult(name, dataUrl, ms) {
-  const sz = getOutputSize();
-  const div = document.createElement('div');
-  div.className = 'result-item';
-  const h3 = document.createElement('h3');
-  h3.textContent = `${name}  |  ${sz.w}×${sz.h}px  |  ${ms}ms`;
-  const img = document.createElement('img');
-  img.src = dataUrl;
-  const a = document.createElement('a');
-  a.href = dataUrl;
-  a.download = `${name.replace(/[^a-z0-9]/gi,'-')}-${sz.w}x${sz.h}.png`;
-  a.textContent = 'ダウンロード';
-  div.appendChild(h3);
-  div.appendChild(img);
-  div.appendChild(a);
-  output.appendChild(div);
-}
+  document.getElementById('cMeta').textContent = `${name || '—'} → ${oshi || '—'}`;
+  document.getElementById('cTitle').textContent = oshi ? `ありがとう、${oshi}` : 'ありがとう';
 
-async function waitFonts() {
-  if (document.fonts && document.fonts.ready) {
-    await document.fonts.ready;
-  }
-}
-
-// ---- 密度チェック ----
-function checkDensity() {
-  const card = document.getElementById('card');
-  const qaList = document.getElementById('qaList');
-  const header = document.querySelector('.card-header');
-  const footer = document.querySelector('.card-footer');
-
-  const cardH = card.offsetHeight; // 2:3 aspect-ratio の高さ
-  const headerH = header.offsetHeight;
-  const qaH = qaList.scrollHeight; // 実際のコンテンツ高さ
-  const footerH = 28; // フッタ推定（absolute配置のため）
-  const paddingV = 28 * 2; // padding-top + padding-bottom
-  const headerGap = 16; // margin-bottom of header
-  const qaToFooter = 16 + footerH; // フッタ上の余白
-
-  const available = cardH - paddingV - headerH - headerGap - qaToFooter;
-  const overflow = qaH - available;
-
-  addLog('=== 密度チェック ===', 'info');
-  addLog(`カード高さ（2:3）: ${cardH}px`, 'info');
-  addLog(`ヘッダ高さ: ${headerH}px, パディング縦: ${paddingV}px`, 'info');
-  addLog(`フッタ確保: ${qaToFooter}px, ヘッダgap: ${headerGap}px`, 'info');
-  addLog(`QA利用可能高さ: ${available}px`, 'info');
-  addLog(`QAリスト実際高さ（scrollHeight）: ${qaH}px`, 'info');
-
-  if (overflow > 0) {
-    addLog(`⚠️  ${overflow}px オーバーフロー（赤破線枠外に溢れている）`, 'err');
-    addLog('→ 対策が必要：2枚カード / アスペクト比変更 / フォント縮小', 'err');
-  } else {
-    addLog(`✓ 収まっています（余裕: ${-overflow}px）`, 'ok');
-  }
-}
-
-// ---- html-to-image ----
-async function runHtmlToImage() {
-  const card = document.getElementById('card');
-  const scale = getScale();
-  addLog(`[html-to-image] 開始 scale=${scale.toFixed(2)}`, 'info');
-  const t0 = performance.now();
-  try {
-    await waitFonts();
-    const dataUrl = await htmlToImage.toPng(card, {
-      pixelRatio: scale,
-      skipFonts: false,
-    });
-    const ms = Math.round(performance.now() - t0);
-    addLog(`[html-to-image] 完了 ${ms}ms`, 'ok');
-    showResult('html-to-image', dataUrl, ms);
-  } catch (e) {
-    addLog(`[html-to-image] エラー: ${e.message}`, 'err');
-  }
-}
-
-// ---- html2canvas ----
-async function runHtml2Canvas() {
-  const card = document.getElementById('card');
-  const scale = getScale();
-  addLog(`[html2canvas] 開始 scale=${scale.toFixed(2)}`, 'info');
-  const t0 = performance.now();
-  try {
-    await waitFonts();
-    const canvas = await html2canvas(card, {
-      scale: scale,
-      useCORS: true,
-      allowTaint: false,
-      logging: false,
-      width: card.offsetWidth,
-      height: card.offsetHeight,
-    });
-    const ms = Math.round(performance.now() - t0);
-    const dataUrl = canvas.toDataURL('image/png');
-    addLog(`[html2canvas] 完了 ${ms}ms`, 'ok');
-    showResult('html2canvas', dataUrl, ms);
-  } catch (e) {
-    addLog(`[html2canvas] エラー: ${e.message}`, 'err');
-  }
-}
-
-// ---- modern-screenshot ----
-async function runModernScreenshot() {
-  const card = document.getElementById('card');
-  const scale = getScale();
-  addLog(`[modern-screenshot] 開始 scale=${scale.toFixed(2)}`, 'info');
-  const t0 = performance.now();
-  try {
-    await waitFonts();
-    if (typeof modernScreenshot === 'undefined') {
-      throw new Error('modernScreenshot がロードされていません（CDN確認）');
+  for (const id of [1, 2, 3, 4, 5, 6, 7]) {
+    const val = getVal(`q${id}`);
+    const item = document.getElementById(`qa-${id}`);
+    item.hidden = !val;
+    if (val) {
+      document.getElementById(`qa-${id}-a`).textContent = val;
     }
-    const dataUrl = await modernScreenshot.domToPng(card, {
-      scale: scale,
-    });
-    const ms = Math.round(performance.now() - t0);
-    addLog(`[modern-screenshot] 完了 ${ms}ms`, 'ok');
-    showResult('modern-screenshot', dataUrl, ms);
-  } catch (e) {
-    addLog(`[modern-screenshot] エラー: ${e.message}`, 'err');
   }
 }
 
-document.getElementById('btnHti').addEventListener('click', () => runHtmlToImage());
-document.getElementById('btnH2c').addEventListener('click', () => runHtml2Canvas());
-document.getElementById('btnMs').addEventListener('click', () => runModernScreenshot());
-document.getElementById('btnAll').addEventListener('click', async () => {
-  await runHtmlToImage();
-  await runHtml2Canvas();
-  await runModernScreenshot();
-});
-document.getElementById('btnDensity').addEventListener('click', () => checkDensity());
-document.getElementById('btnClear').addEventListener('click', () => {
-  log.textContent = '';
-  output.textContent = '';
+// ---- リアルタイム更新 ----
+document.getElementById('mainForm').addEventListener('input', () => {
+  updateCard();
+  setStatus('');
 });
 
-document.getElementById('fontSelect').addEventListener('change', (e) => {
-  const card = document.getElementById('card');
-  if (e.target.value === 'serif') {
-    card.style.fontFamily = "'Noto Serif JP', serif";
-  } else {
-    card.style.fontFamily = "'Noto Sans JP', sans-serif";
+// 初期表示
+updateCard();
+
+// ---- 画像を保存 ----
+document.getElementById('btnSave').addEventListener('click', async () => {
+  const btn = document.getElementById('btnSave');
+  btn.disabled = true;
+  setStatus('生成中...');
+
+  try {
+    if (typeof modernScreenshot === 'undefined') throw new Error('ライブラリが読み込まれていません');
+    const card  = document.getElementById('card');
+    const scale = 900 / card.offsetWidth; // 出力幅 900px 固定
+    if (document.fonts?.ready) await document.fonts.ready;
+
+    const dataUrl = await modernScreenshot.domToPng(card, { scale });
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = `${getVal('oshi') || 'card'}.png`;
+    a.click();
+    setStatus('保存しました', 'ok');
+  } catch (e) {
+    setStatus(`エラー: ${e.message}`, 'err');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// ---- テキストをコピー ----
+document.getElementById('btnCopy').addEventListener('click', async () => {
+  const name = getVal('name');
+  const oshi = getVal('oshi');
+
+  const lines = [];
+  if (oshi) lines.push(`To: ${oshi}`);
+  if (name) lines.push(`from ${name}`);
+  if (lines.length) lines.push('');
+
+  for (const [id, label] of Object.entries(Q_LABELS)) {
+    const val = getVal(`q${id}`);
+    if (val) {
+      lines.push(label);
+      lines.push(`→ ${val}`);
+      lines.push('');
+    }
+  }
+
+  try {
+    await navigator.clipboard.writeText(lines.join('\n').trimEnd());
+    setStatus('テキストをコピーしました', 'ok');
+  } catch {
+    setStatus('コピーできませんでした（ブラウザの設定を確認してください）', 'err');
   }
 });
 </script>
