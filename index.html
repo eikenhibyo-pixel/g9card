@@ -194,6 +194,21 @@
     .btn-copy { background: #FFFCF8; color: #2A2420; border: 1.5px solid #C8B8B0; }
     .btn-copy:active { background: #F0E8E0; }
     .btn-action:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-sample {
+      display: block;
+      margin-left: auto;
+      margin-bottom: 12px;
+      background: none;
+      border: none;
+      font-size: 12px;
+      color: #8C7E74;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: inherit;
+      padding: 0;
+    }
+    .btn-sample:hover { color: #2A2420; }
   </style>
 </head>
 <body>
@@ -203,6 +218,8 @@
   <!-- 左列: フォーム -->
   <div class="col-form">
     <form id="mainForm" novalidate>
+
+      <button type="button" id="btnSample" class="btn-sample">サンプルを入力</button>
 
       <!-- 名前 -->
       <div class="form-section">
@@ -361,6 +378,28 @@ function updateCard() {
     }
   }
 }
+
+// ---- サンプル入力 ----
+const SAMPLE = {
+  name: 'えいけん',
+  oshi: '◯◯◯',
+  q1: '深夜にたまたまYouTubeのおすすめに出てきた動画。タイトルも知らないまま再生したら、歌い出しの一声で手が止まった。',
+  q2: '武道館のアンコール。真っ白な照明の中、一人でマイクを握って「ありがとう」と言ったあの瞬間。泣いているのに声が揺れなかった。',
+  q3: '「そっか、そういう日が来るんだ」。泣くより先に、不思議と静かな気持ちになった。',
+  q4: '緊張するとまばたきが多くなるところ。本番前の動画でいつもそれが出て、完璧に見せようとしているのがわかって、そこが一番好きだった。',
+  q5: '「応援してる」って言いながら、いちばん大事な最終公演を仕事を理由に諦めたこと。あのとき行けばよかった。',
+  q6: '何かを好きだと言うことを、恥ずかしいと思わなくなった。それだけで、生きやすくなった。',
+  q7: 'あなたのことが好きで本当によかった。あなたの歌があったから、しんどかった夜をいくつも越えられた。これだけは、ちゃんと伝えたかった。これからのあなたの毎日が、どうか穏やかでありますように。',
+};
+
+document.getElementById('btnSample').addEventListener('click', () => {
+  for (const [id, val] of Object.entries(SAMPLE)) {
+    const el = document.getElementById(id);
+    if (el) el.value = val;
+  }
+  updateCard();
+  setStatus('');
+});
 
 // ---- リアルタイム更新 ----
 document.getElementById('mainForm').addEventListener('input', () => {
