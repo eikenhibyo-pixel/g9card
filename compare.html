@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>装飾比較 A/B — 推し卒業テンプレ</title>
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=noto-sans-jp:400,700|noto-serif-jp:400,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+      background-color: #FAF7F2;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      color: #2A2420;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 36px 16px 64px;
+    }
+
+    .page-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 18px;
+      color: #2A2420;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .page-sub {
+      font-size: 12px;
+      color: #8C7E74;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    /* ---- 比較グリッド ---- */
+    .compare-grid {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .card-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 360px;
+    }
+
+    .card-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #8C7E74;
+      letter-spacing: 0.12em;
+      text-align: center;
+    }
+
+    /* ---- 共通カード ---- */
+    .card {
+      width: 100%;
+      max-width: 360px;
+      background: #FFFCF8;
+      border: 1px solid rgba(176, 74, 74, 0.15);
+      border-radius: 12px;
+      padding: 24px 20px 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 1px 1px rgba(42, 36, 32, 0.05),
+        0 10px 20px -5px rgba(42, 36, 32, 0.12);
+    }
+
+    .accent-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      border-radius: 12px 12px 0 0;
+    }
+
+    /* from / to */
+    .card-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .from-to {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 16px;
+      color: #B04A4A;
+    }
+    .from-to .sep {
+      margin: 0 5px;
+    }
+
+    /* ---- QAリスト ---- */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .qa-item .q {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: #8C7E74;
+      margin-bottom: 3px;
+    }
+    .qa-item .a {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12px;
+      color: #2A2420;
+      line-height: 1.65;
+      border-left: 2px solid rgba(176, 74, 74, 0.35);
+      padding-left: 8px;
+    }
+
+    /* 最終項目（共通） */
+    .qa-last {
+      margin-top: 8px;
+    }
+    .qa-last .a {
+      font-family: 'Noto Serif JP', serif;
+      border-left-width: 4px;
+      background: rgba(176, 74, 74, 0.03);
+      padding: 6px 8px;
+    }
+
+    /* ===== A: 便箋 ===== */
+    .card-a .accent-bar {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #B04A4A, transparent);
+    }
+
+    .card-a .q {
+      border-bottom: 1px solid rgba(140, 126, 116, 0.2);
+      width: fit-content;
+      padding-bottom: 1px;
+    }
+
+    /* from/to のグラデ下線 */
+    .card-a .from-to-wrap {
+      display: inline-block;
+      position: relative;
+      padding-bottom: 6px;
+    }
+    .card-a .from-to-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #B04A4A 25%, #B04A4A 75%, transparent);
+    }
+
+    /* ===== B: チケット半券 ===== */
+    .card-b .accent-bar {
+      height: 5px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #B04A4A 2px,
+        transparent 2px,
+        transparent 4px
+      );
+    }
+    .card-b {
+      border-bottom-width: 3px;
+      border-bottom-color: rgba(42, 36, 32, 0.08);
+    }
+    .card-b .qa-last {
+      border: 1px dashed rgba(176, 74, 74, 0.3);
+      border-radius: 6px;
+      padding: 8px 8px 8px 0;
+    }
+
+    /* ---- ナビ ---- */
+    .back-link {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12px;
+    }
+    .back-link a {
+      color: #8C7E74;
+      text-decoration: none;
+    }
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* ---- モバイル ---- */
+    @media (max-width: 775px) {
+      .compare-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <h1 class="page-title">装飾比較 A / B</h1>
+  <p class="page-sub">A: 便箋 ／ B: チケット半券 — ダミーデータで表示</p>
+
+  <div class="compare-grid">
+
+    <!-- ===== A: 便箋 ===== -->
+    <div class="card-col">
+      <div class="card-label">A: 便箋</div>
+      <div class="card card-a">
+        <div class="accent-bar"></div>
+
+        <div class="card-header">
+          <span class="from-to-wrap">
+            <span class="from-to">えいけん <span class="sep">›</span> ◯◯◯</span>
+          </span>
+        </div>
+
+        <div class="qa-list">
+          <div class="qa-item">
+            <div class="q">知ったきっかけ</div>
+            <div class="a">友人のツイートで偶然見かけたのが最初。なんとなくクリックしたら、その日中に全部の動画を見ていた。</div>
+          </div>
+          <div class="qa-item">
+            <div class="q">推しが一番輝いて見えた、あの瞬間</div>
+            <div class="a">去年の夏のライブ。センターで歌うとき、泣きながら笑っていた。あの顔がずっと忘れられない。</div>
+          </div>
+          <div class="qa-item">
+            <div class="q">あの知らせを受けたとき、最初に浮かんだ言葉</div>
+            <div class="a">「嘘でしょ」。スマホを持ったまま、しばらく動けなかった。</div>
+          </div>
+          <div class="qa-item">
+            <div class="q">今だから好きだったと思う"不完全さ"</div>
+            <div class="a">MCが苦手で、毎回どこかぎこちなかった。でもそのたどたどしさが、誰より正直な気がして好きだった。</div>
+          </div>
+          <div class="qa-item">
+            <div class="q">今だから伝えたい「ごめん」</div>
+            <div class="a">もっとライブに行けばよかった。仕事を言い訳にして、何度もチケットを諦めた。</div>
+          </div>
+          <div class="qa-item">
+            <div class="q">推しのおかげで一番変わったところ</div>
+            <div class="a">物事を最後まで続けられるようになった。推しが諦めなかったから、私も諦めなくていいと思えた。</div>
+          </div>
+          <div class="qa-item qa-last">
+            <div class="q">受け取ったもの全部ひっくるめて伝えたい言葉</div>
+            <div class="a">あなたが歌うたびに、私の中の何かが少しずつ変わっていった。うまく言葉にできないけれど、あなたと同じ時間を生きられたことが、たぶん私の人生でいちばん豊かな時間だったと思う。卒業おめでとう。これからも、あなたが選んだ道が輝いていますように。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== B: チケット半券 ===== -->
+    <div class="card-col">
+      <div class="card-label">B: チケット半券</div>
+      <div class="card card-b">
+        <div class="accent-bar"></div>
+
+        <div class="card-header">
+          <span class="from-to">えいけん <span class="sep">›</span> ◯◯◯</span>
+        </div>
+
+        <div class="qa-list">
+          <div class="qa-item">
+            <div class="q">知ったきっかけ</div>
+            <div class="a">友人のツイートで偶然見かけたのが最初。なんとなくクリックしたら、その日中に全部の動画を見ていた。</div>
+          </div>
+          <div class="qa-item">
+            <div class="q">推しが一番輝いて見えた、あの瞬間</div>
+            <div class="a">去年の夏のライブ。センターで歌うとき、泣きながら笑っていた。あの顔がずっと忘れられない。</div>
+          </div>
+          <div class="qa-item">
+            <div class="q">あの知らせを受けたとき、最初に浮かんだ言葉</div>
+            <div class="a">「嘘でしょ」。スマホを持ったまま、しばらく動けなかった。</div>
+          </div>
+          <div class="qa-item">
+            <div class="q">今だから好きだったと思う"不完全さ"</div>
+            <div class="a">MCが苦手で、毎回どこかぎこちなかった。でもそのたどたどしさが、誰より正直な気がして好きだった。</div>
+          </div>
+          <div class="qa-item">
+            <div class="q">今だから伝えたい「ごめん」</div>
+            <div class="a">もっとライブに行けばよかった。仕事を言い訳にして、何度もチケットを諦めた。</div>
+          </div>
+          <div class="qa-item">
+            <div class="q">推しのおかげで一番変わったところ</div>
+            <div class="a">物事を最後まで続けられるようになった。推しが諦めなかったから、私も諦めなくていいと思えた。</div>
+          </div>
+          <div class="qa-item qa-last">
+            <div class="q">受け取ったもの全部ひっくるめて伝えたい言葉</div>
+            <div class="a">あなたが歌うたびに、私の中の何かが少しずつ変わっていった。うまく言葉にできないけれど、あなたと同じ時間を生きられたことが、たぶん私の人生でいちばん豊かな時間だったと思う。卒業おめでとう。これからも、あなたが選んだ道が輝いていますように。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="back-link"><a href="index.html">← テンプレートに戻る</a></p>
+
+</div>
+
+</body>
+</html>
