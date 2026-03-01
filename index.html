@@ -93,7 +93,7 @@
       background: #FFFCF8;
       border: 1px solid rgba(176, 74, 74, 0.15);
       border-radius: 12px;
-      padding: 24px 20px 20px;
+      padding: 24px 20px 36px;
       position: relative;
       overflow: hidden;
       box-shadow: 0 1px 1px rgba(42, 36, 32, 0.05), 0 10px 20px -5px rgba(42, 36, 32, 0.12);
@@ -209,6 +209,28 @@
       padding: 0;
     }
     .btn-sample:hover { color: #2A2420; }
+
+    /* ---- 装飾要素 ---- */
+    .deco-tl, .deco-tr {
+      position: absolute;
+      line-height: 0;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+    .deco-tl { top: 8px; left: 6px; }
+    .deco-tr { top: 8px; right: 6px; }
+    .deco-footer {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 14px;
+      pointer-events: none;
+      opacity: 0.8;
+    }
+    .deco-footer span { line-height: 0; }
   </style>
 </head>
 <body>
@@ -281,6 +303,18 @@
     <div class="card-wrapper">
       <div id="card">
         <div class="accent-bar"></div>
+
+        <!-- 角の花 -->
+        <span class="deco-tl" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="2.5" r="2.3" fill="#F0C4C4"/><circle cx="11.3" cy="5.3" r="2.3" fill="#F5DDB0"/><circle cx="9.8" cy="10.2" r="2.3" fill="#F0C4C4"/><circle cx="4.2" cy="10.2" r="2.3" fill="#F5DDB0"/><circle cx="2.7" cy="5.3" r="2.3" fill="#F0C4C4"/><circle cx="7" cy="7" r="2.1" fill="#F5DDB0"/></svg></span>
+        <span class="deco-tr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="2.5" r="2.3" fill="#F5DDB0"/><circle cx="11.3" cy="5.3" r="2.3" fill="#F0C4C4"/><circle cx="9.8" cy="10.2" r="2.3" fill="#F5DDB0"/><circle cx="4.2" cy="10.2" r="2.3" fill="#F0C4C4"/><circle cx="2.7" cy="5.3" r="2.3" fill="#F5DDB0"/><circle cx="7" cy="7" r="2.1" fill="#F0C4C4"/></svg></span>
+
+        <!-- 動物フッター: うさぎ・犬・猫・鳥 -->
+        <div class="deco-footer" aria-hidden="true">
+          <span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="22" viewBox="0 0 14 22"><ellipse cx="4" cy="5" rx="2" ry="5" fill="#EDD5CC"/><ellipse cx="10" cy="5" rx="2" ry="5" fill="#EDD5CC"/><ellipse cx="4" cy="4.5" rx="1" ry="3.5" fill="#F0B8B8" opacity=".6"/><ellipse cx="10" cy="4.5" rx="1" ry="3.5" fill="#F0B8B8" opacity=".6"/><circle cx="7" cy="13" r="5" fill="#EDD5CC"/><ellipse cx="7" cy="20" rx="4" ry="2.8" fill="#EDD5CC"/><circle cx="5" cy="12" r=".9" fill="#8C6060"/><circle cx="9" cy="12" r=".9" fill="#8C6060"/><circle cx="7" cy="14" r=".7" fill="#E8A0A0"/></svg></span>
+          <span><svg xmlns="http://www.w3.org/2000/svg" width="18" height="20" viewBox="0 0 18 20"><ellipse cx="3" cy="10" rx="2.5" ry="5.5" fill="#D4A878" transform="rotate(15 3 10)"/><ellipse cx="15" cy="10" rx="2.5" ry="5.5" fill="#D4A878" transform="rotate(-15 15 10)"/><circle cx="9" cy="9" r="6" fill="#E4BC8C"/><ellipse cx="9" cy="12" rx="3.2" ry="2.2" fill="#D4A878"/><ellipse cx="9" cy="11.2" rx="1.6" ry="1.1" fill="#7A4820"/><circle cx="6.5" cy="7.5" r="1.1" fill="#3A2010"/><circle cx="11.5" cy="7.5" r="1.1" fill="#3A2010"/><circle cx="6.8" cy="7.2" r=".4" fill="white"/><circle cx="11.8" cy="7.2" r=".4" fill="white"/><ellipse cx="9" cy="18" rx="4.5" ry="3" fill="#E4BC8C"/></svg></span>
+          <span><svg xmlns="http://www.w3.org/2000/svg" width="18" height="20" viewBox="0 0 18 20"><polygon points="3,9 1.5,2 7.5,7" fill="#D4B0A8"/><polygon points="15,9 16.5,2 10.5,7" fill="#D4B0A8"/><polygon points="3.5,8.5 2.5,4 6.5,7" fill="#F0A0A0" opacity=".7"/><polygon points="14.5,8.5 15.5,4 11.5,7" fill="#F0A0A0" opacity=".7"/><circle cx="9" cy="11" r="6.5" fill="#ECC8C0"/><ellipse cx="6.5" cy="10" rx="1.8" ry="1.4" fill="#7A9040"/><ellipse cx="11.5" cy="10" rx="1.8" ry="1.4" fill="#7A9040"/><ellipse cx="6.5" cy="10" rx=".8" ry="1.4" fill="#2A2020"/><ellipse cx="11.5" cy="10" rx=".8" ry="1.4" fill="#2A2020"/><polygon points="9,12.5 7.8,13.8 10.2,13.8" fill="#E89090"/><line x1="9" y1="13" x2="2" y2="11.5" stroke="#B09090" stroke-width=".5"/><line x1="9" y1="13" x2="16" y2="11.5" stroke="#B09090" stroke-width=".5"/><line x1="9" y1="13.5" x2="2" y2="14.5" stroke="#B09090" stroke-width=".5"/><line x1="9" y1="13.5" x2="16" y2="14.5" stroke="#B09090" stroke-width=".5"/><ellipse cx="9" cy="18.5" rx="4.5" ry="2.5" fill="#ECC8C0"/></svg></span>
+          <span><svg xmlns="http://www.w3.org/2000/svg" width="22" height="18" viewBox="0 0 22 18"><ellipse cx="9" cy="11" rx="5.5" ry="4" fill="#C4A0B8"/><path d="M4,10 Q8,3 17,7" fill="none" stroke="#C4A0B8" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="8.5" r="3.5" fill="#C4A0B8"/><polygon points="19,7.5 22,8.5 19,9.5" fill="#F0C870"/><circle cx="16.5" cy="7.5" r=".9" fill="#2A2020"/><path d="M3.5,12 Q0,10 0,8" fill="none" stroke="#C4A0B8" stroke-width="1.5" stroke-linecap="round"/><path d="M3.5,12 Q0,12 0,14" fill="none" stroke="#C4A0B8" stroke-width="1.5" stroke-linecap="round"/><path d="M3.5,12 Q1,14 0,17" fill="none" stroke="#C4A0B8" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        </div>
 
         <div class="card-header">
           <span class="from-to" id="cMeta">— › —</span>
