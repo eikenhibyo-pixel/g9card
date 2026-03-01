@@ -96,14 +96,14 @@
       padding: 24px 20px 20px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 2px 12px rgba(42, 36, 32, 0.08), 0 1px 3px rgba(42, 36, 32, 0.05);
+      box-shadow: 0 1px 1px rgba(42, 36, 32, 0.05), 0 10px 20px -5px rgba(42, 36, 32, 0.12);
     }
 
     .accent-bar {
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 4px;
-      background: #B04A4A;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #B04A4A, transparent);
       border-radius: 12px 12px 0 0;
     }
 
@@ -111,30 +111,55 @@
       text-align: center;
       margin-bottom: 14px;
     }
-    .card-header .c-meta {
-      font-size: 10px;
-      color: #8C7E74;
-      letter-spacing: 0.04em;
+    .from-to {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 16px;
+      color: #B04A4A;
+      display: inline-block;
+      position: relative;
+      padding-bottom: 6px;
+    }
+    .from-to::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #B04A4A 25%, #B04A4A 75%, transparent);
     }
 
     .qa-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 12px;
     }
 
     .qa-item .q {
-      font-size: 7.5px;
-      letter-spacing: 0.1em;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 10px;
+      letter-spacing: 0.08em;
       color: #8C7E74;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
+      border-bottom: 1px solid rgba(140, 126, 116, 0.2);
+      width: fit-content;
+      padding-bottom: 1px;
     }
     .qa-item .a {
       font-size: 10px;
       color: #2A2420;
-      line-height: 1.5;
-      border-left: 2px solid #B04A4A;
-      padding-left: 6px;
+      line-height: 1.6;
+      border-left: 2px solid rgba(176, 74, 74, 0.35);
+      padding-left: 8px;
+    }
+
+    /* Q7 最終項目 */
+    #qa-7 {
+      margin-top: 8px;
+    }
+    #qa-7 .a {
+      font-family: 'Noto Serif JP', serif;
+      border-left-width: 4px;
+      background: rgba(176, 74, 74, 0.03);
+      padding: 6px 8px;
     }
 
     /* ---- アクションボタン ---- */
@@ -241,7 +266,7 @@
         <div class="accent-bar"></div>
 
         <div class="card-header">
-          <div class="c-meta" id="cMeta">— → —</div>
+          <span class="from-to" id="cMeta">— › —</span>
         </div>
 
         <div class="qa-list" id="qaList">
@@ -325,7 +350,7 @@ function updateCard() {
   const name = getVal('name');
   const oshi = getVal('oshi');
 
-  document.getElementById('cMeta').textContent = `${name || '—'} → ${oshi || '—'}`;
+  document.getElementById('cMeta').textContent = `${name || '—'} › ${oshi || '—'}`;
 
   for (const id of [1, 2, 3, 4, 5, 6, 7]) {
     const val = getVal(`q${id}`);
