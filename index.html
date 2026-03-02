@@ -32,53 +32,15 @@
         grid-template-columns: 1fr 1fr;
         align-items: start;
       }
+      .layout.layout-preview-only {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+      }
       .col-preview {
         position: sticky;
         top: 24px;
       }
     }
-
-    /* フォームセクション */
-    .form-section {
-      margin-bottom: 24px;
-    }
-
-    .field {
-      margin-bottom: 14px;
-    }
-    .field label {
-      display: block;
-      font-size: 12px;
-      color: #2A2420;
-      margin-bottom: 5px;
-      line-height: 1.5;
-    }
-    .field label .q-note {
-      font-size: 11px;
-      color: #8C7E74;
-      margin-left: 4px;
-    }
-    .field input[type=text],
-    .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #C8B8B0;
-      border-radius: 6px;
-      font-size: 15px;
-      font-family: inherit;
-      background: #FFFCF8;
-      color: #2A2420;
-      line-height: 1.5;
-      resize: vertical;
-      -webkit-appearance: none;
-    }
-    .field input[type=text]:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: #B04A4A;
-    }
-    .field textarea { min-height: 76px; }
-    .field textarea.large { min-height: 108px; }
 
     /* ---- カード ---- */
     .card-wrapper {
@@ -90,6 +52,7 @@
     #card {
       width: 100%;
       max-width: 360px;
+      height: 620px;
       background-color: #FFFCF8;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Ccircle cx='15' cy='8' r='2.5' fill='%23F0C4C4' opacity='0.38'/%3E%3Ccircle cx='19.76' cy='11.45' r='2.5' fill='%23F0C4C4' opacity='0.38'/%3E%3Ccircle cx='17.94' cy='17.05' r='2.5' fill='%23F0C4C4' opacity='0.38'/%3E%3Ccircle cx='12.06' cy='17.05' r='2.5' fill='%23F0C4C4' opacity='0.38'/%3E%3Ccircle cx='10.24' cy='11.45' r='2.5' fill='%23F0C4C4' opacity='0.38'/%3E%3Ccircle cx='15' cy='13' r='2' fill='%23F5DDB0' opacity='0.38'/%3E%3Cpath d='M15 19 Q16 26 18 30' stroke='%2390B878' stroke-width='0.8' fill='none' opacity='0.30'/%3E%3Cellipse cx='17' cy='24' rx='1.6' ry='3.4' fill='%2390B878' opacity='0.30' transform='rotate(-18 17 24)'/%3E%3Cpath d='M58 12 Q60 17 59 22' stroke='%2378A060' stroke-width='0.8' fill='none' opacity='0.31'/%3E%3Cellipse cx='58' cy='12' rx='2' ry='5' fill='%2378A060' opacity='0.31' transform='rotate(-28 58 12)'/%3E%3Ccircle cx='64' cy='58' r='2' fill='%23F5DDB0' opacity='0.36'/%3E%3Ccircle cx='68' cy='60' r='2' fill='%23F0C870' opacity='0.36'/%3E%3Ccircle cx='62' cy='63' r='2' fill='%23D4B080' opacity='0.36'/%3E%3Ccircle cx='38' cy='68' r='1.8' fill='%23E8C0A0' opacity='0.35'/%3E%3Cpath d='M8 62 Q12 58 16 56' stroke='%2390B878' stroke-width='0.8' fill='none' opacity='0.28'/%3E%3Cellipse cx='8' cy='62' rx='2' ry='5' fill='%2390B878' opacity='0.28' transform='rotate(-35 8 62)'/%3E%3C/svg%3E");
       background-size: 80px 80px;
@@ -99,7 +62,7 @@
       border-radius: 12px;
       padding: 28px 24px 28px;
       position: relative;
-      overflow: hidden;
+      overflow: visible;
       box-shadow: 0 1px 1px rgba(42, 36, 32, 0.05), 0 10px 20px -5px rgba(42, 36, 32, 0.12);
     }
 
@@ -115,20 +78,13 @@
       text-align: center;
       margin-bottom: 14px;
     }
-    .from-to {
+    .sheet-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: 16px;
+      font-size: 14px;
+      line-height: 1.5;
       color: #B04A4A;
-      display: inline-block;
-      position: relative;
-      padding-bottom: 6px;
-    }
-    .from-to::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #B04A4A 25%, #B04A4A 75%, transparent);
+      display: block;
+      padding: 0 8px;
     }
 
     .qa-list {
@@ -153,13 +109,21 @@
       line-height: 1.6;
       border-left: 2px solid rgba(176, 74, 74, 0.35);
       padding-left: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 1.4em;
+      outline: none;
+    }
+    .qa-item .a:empty::before {
+      content: attr(data-placeholder);
+      color: #B9ACA3;
     }
 
-    /* Q7 最終項目 */
-    #qa-7 {
+    /* Q9 最終項目 */
+    #qa-9 {
       margin-top: 8px;
     }
-    #qa-7 .a {
+    #qa-9 .a {
       font-family: 'Noto Serif JP', serif;
       border-left-width: 4px;
       background: rgba(176, 74, 74, 0.03);
@@ -173,14 +137,19 @@
       text-align: center;
       min-height: 16px;
       margin-bottom: 10px;
+      position: relative;
+      z-index: 5;
     }
     #statusMsg.ok  { color: #2a7d2a; }
     #statusMsg.err { color: #B04A4A; }
+    #statusMsg.warn { color: #b06f2f; }
 
     .action-btns {
       display: flex;
       gap: 10px;
       margin-bottom: 20px;
+      position: relative;
+      z-index: 5;
     }
     .btn-action {
       flex: 1;
@@ -199,20 +168,12 @@
     .btn-copy:active { background: #F0E8E0; }
     .btn-action:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .btn-sample {
-      display: block;
-      margin-left: auto;
-      margin-bottom: 12px;
-      background: none;
-      border: none;
+    .edit-hint {
       font-size: 12px;
       color: #8C7E74;
-      cursor: pointer;
-      text-decoration: underline;
-      font-family: inherit;
-      padding: 0;
+      text-align: center;
+      margin-bottom: 10px;
     }
-    .btn-sample:hover { color: #2A2420; }
 
     /* ---- 装飾要素 ---- */
     .deco-corner {
@@ -229,71 +190,11 @@
 </head>
 <body>
 
-<div class="layout">
+<div class="layout layout-preview-only">
 
-  <!-- 左列: フォーム -->
-  <div class="col-form">
-    <form id="mainForm" novalidate>
-
-      <button type="button" id="btnSample" class="btn-sample">サンプルを入力</button>
-
-      <!-- 名前 -->
-      <div class="form-section">
-        <div class="field">
-          <label>あなたの名前<span class="q-note">ハンドルネーム可</span></label>
-          <input type="text" id="name" maxlength="40" placeholder="例：えいけん">
-        </div>
-        <div class="field">
-          <label>推しの名前</label>
-          <input type="text" id="oshi" maxlength="40" placeholder="例：◯◯◯">
-        </div>
-      </div>
-
-      <!-- Q1-Q3 -->
-      <div class="form-section">
-        <div class="field">
-          <label>推しを最初に知ったきっかけ</label>
-          <textarea id="q1"></textarea>
-        </div>
-        <div class="field">
-          <label>推しが一番輝いて見えた、あの瞬間</label>
-          <textarea id="q2"></textarea>
-        </div>
-        <div class="field">
-          <label>あの知らせを受けたとき、最初に浮かんだ言葉</label>
-          <textarea id="q3"></textarea>
-        </div>
-      </div>
-
-      <!-- Q4-Q5 -->
-      <div class="form-section">
-        <div class="field">
-          <label>今だから好きだったと思う推しの"不完全さ"<span class="q-note">当時はうまく言えなかったけれど</span></label>
-          <textarea id="q4"></textarea>
-        </div>
-        <div class="field">
-          <label>今だから伝えたい「ごめん」</label>
-          <textarea id="q5"></textarea>
-        </div>
-      </div>
-
-      <!-- Q6-Q7 -->
-      <div class="form-section">
-        <div class="field">
-          <label>推しのおかげで一番変わったと思うところ</label>
-          <textarea id="q6"></textarea>
-        </div>
-        <div class="field">
-          <label>推しから受け取ったもの全部ひっくるめて、今のあなたが伝えたい言葉<span class="q-note">長文可</span></label>
-          <textarea id="q7" class="large" placeholder="推しから受け取ったもの全部ひっくるめて、今のあなたが伝えたい言葉"></textarea>
-        </div>
-      </div>
-
-    </form>
-  </div>
-
-  <!-- 右列: カードプレビュー（常時表示） -->
+  <!-- カードプレビュー（直接入力） -->
   <div class="col-preview">
+    <p class="edit-hint">カードの回答欄をタップして直接入力</p>
     <div class="card-wrapper">
       <div id="card">
         <div class="accent-bar"></div>
@@ -445,44 +346,54 @@
         </svg></span>
 
         <div class="card-header">
-          <span class="from-to" id="cMeta">— › —</span>
+          <span class="sheet-title" id="sheetTitle">推しが卒業するときに埋める9つの設問</span>
         </div>
 
         <div class="qa-list" id="qaList">
 
           <div class="qa-item" id="qa-1">
-            <div class="q">知ったきっかけ</div>
-            <div class="a" id="qa-1-a"></div>
+            <div class="q">Q1. あなたの名前</div>
+            <div class="a" id="qa-1-a" contenteditable="true" spellcheck="false" data-placeholder="ここに入力"></div>
           </div>
 
           <div class="qa-item" id="qa-2">
-            <div class="q">推しが一番輝いて見えた、あの瞬間</div>
-            <div class="a" id="qa-2-a"></div>
+            <div class="q">Q2. あなたの推しの名前</div>
+            <div class="a" id="qa-2-a" contenteditable="true" spellcheck="false" data-placeholder="ここに入力"></div>
           </div>
 
           <div class="qa-item" id="qa-3">
-            <div class="q">あの知らせを受けたとき、最初に浮かんだ言葉</div>
-            <div class="a" id="qa-3-a"></div>
+            <div class="q">Q3. 推しを最初に知ったきっかけ</div>
+            <div class="a" id="qa-3-a" contenteditable="true" spellcheck="false" data-placeholder="ここに入力"></div>
           </div>
 
           <div class="qa-item" id="qa-4">
-            <div class="q">今だから好きだったと思う"不完全さ"</div>
-            <div class="a" id="qa-4-a"></div>
+            <div class="q">Q4. 推しが一番輝いて見えた、あの瞬間</div>
+            <div class="a" id="qa-4-a" contenteditable="true" spellcheck="false" data-placeholder="ここに入力"></div>
           </div>
 
           <div class="qa-item" id="qa-5">
-            <div class="q">今だから伝えたい「ごめん」</div>
-            <div class="a" id="qa-5-a"></div>
+            <div class="q">Q5. あの知らせを受けたとき、最初に浮かんだ言葉</div>
+            <div class="a" id="qa-5-a" contenteditable="true" spellcheck="false" data-placeholder="ここに入力"></div>
           </div>
 
           <div class="qa-item" id="qa-6">
-            <div class="q">推しのおかげで一番変わったところ</div>
-            <div class="a" id="qa-6-a"></div>
+            <div class="q">Q6. 今だから好きだったと思う"不完全さ"</div>
+            <div class="a" id="qa-6-a" contenteditable="true" spellcheck="false" data-placeholder="ここに入力"></div>
           </div>
 
           <div class="qa-item" id="qa-7">
-            <div class="q">受け取ったもの全部ひっくるめて伝えたい言葉</div>
-            <div class="a" id="qa-7-a"></div>
+            <div class="q">Q7. 今だから伝えたい「ごめん」</div>
+            <div class="a" id="qa-7-a" contenteditable="true" spellcheck="false" data-placeholder="ここに入力"></div>
+          </div>
+
+          <div class="qa-item" id="qa-8">
+            <div class="q">Q8. 推しのおかげで一番変わったところ</div>
+            <div class="a" id="qa-8-a" contenteditable="true" spellcheck="false" data-placeholder="ここに入力"></div>
+          </div>
+
+          <div class="qa-item" id="qa-9">
+            <div class="q">Q9. 受け取ったもの全部ひっくるめて伝えたい言葉</div>
+            <div class="a" id="qa-9-a" contenteditable="true" spellcheck="false" data-placeholder="ここに入力"></div>
           </div>
 
         </div>
@@ -503,19 +414,34 @@
 <script src="https://cdn.jsdelivr.net/npm/modern-screenshot@4.4.39/dist/index.js"></script>
 
 <script>
-// Q ラベル（テキストコピー用）
-const Q_LABELS = {
-  1: '知ったきっかけ',
-  2: '推しが一番輝いて見えた、あの瞬間',
-  3: 'あの知らせを受けたとき、最初に浮かんだ言葉',
-  4: '今だから好きだったと思う"不完全さ"',
-  5: '今だから伝えたい「ごめん」',
-  6: '推しのおかげで一番変わったところ',
-  7: '受け取ったもの全部ひっくるめて伝えたい言葉',
-};
+const QA_ITEMS = [
+  { qaId: 1, label: 'Q1. あなたの名前' },
+  { qaId: 2, label: 'Q2. あなたの推しの名前' },
+  { qaId: 3, label: 'Q3. 推しを最初に知ったきっかけ' },
+  { qaId: 4, label: 'Q4. 推しが一番輝いて見えた、あの瞬間' },
+  { qaId: 5, label: 'Q5. あの知らせを受けたとき、最初に浮かんだ言葉' },
+  { qaId: 6, label: 'Q6. 今だから好きだったと思う"不完全さ"' },
+  { qaId: 7, label: 'Q7. 今だから伝えたい「ごめん」' },
+  { qaId: 8, label: 'Q8. 推しのおかげで一番変わったところ' },
+  { qaId: 9, label: 'Q9. 受け取ったもの全部ひっくるめて伝えたい言葉' },
+];
 
-function getVal(id) {
-  return (document.getElementById(id)?.value || '').trim();
+const ANSWER_FONT_MAX = 10;
+const ANSWER_FONT_MIN = 7;
+const ANSWER_FONT_STEP = 0.5;
+const CARD_OVERFLOW_TOLERANCE = 1;
+
+function getAnswerEl(qaId) {
+  return document.getElementById(`qa-${qaId}-a`);
+}
+
+function normalizeAnswerText(text) {
+  return text.replace(/\r\n?/g, '\n').replace(/\u00A0/g, ' ').trim();
+}
+
+function getAnswerVal(qaId) {
+  const el = getAnswerEl(qaId);
+  return normalizeAnswerText(el?.innerText || '');
 }
 
 function setStatus(msg, cls = '') {
@@ -524,53 +450,86 @@ function setStatus(msg, cls = '') {
   el.className = cls;
 }
 
-// ---- カード更新 ----
-function updateCard() {
-  const name = getVal('name');
-  const oshi = getVal('oshi');
+function setAnswerFontSize(sizePx) {
+  document.querySelectorAll('.qa-item .a').forEach((el) => {
+    el.style.fontSize = `${sizePx}px`;
+  });
+}
 
-  document.getElementById('cMeta').textContent = `${name || '—'} › ${oshi || '—'}`;
+function fitAnswerFontSizeToCard() {
+  const card = document.getElementById('card');
+  let currentSize = ANSWER_FONT_MAX;
+  setAnswerFontSize(currentSize);
 
-  for (const id of [1, 2, 3, 4, 5, 6, 7]) {
-    const val = getVal(`q${id}`);
-    const item = document.getElementById(`qa-${id}`);
-    item.hidden = !val;
-    if (val) {
-      document.getElementById(`qa-${id}-a`).textContent = val;
-    }
+  while (
+    currentSize > ANSWER_FONT_MIN &&
+    card.scrollHeight > card.clientHeight + CARD_OVERFLOW_TOLERANCE
+  ) {
+    currentSize = Math.max(
+      ANSWER_FONT_MIN,
+      Number((currentSize - ANSWER_FONT_STEP).toFixed(1)),
+    );
+    setAnswerFontSize(currentSize);
+  }
+
+  return card.scrollHeight > card.clientHeight + CARD_OVERFLOW_TOLERANCE;
+}
+
+function updateCardAndStatus() {
+  const isOverflowing = fitAnswerFontSizeToCard();
+  if (isOverflowing) {
+    setStatus('警告: 文字量が多いためカード枠からはみ出しています', 'warn');
+    return;
+  }
+  setStatus('');
+}
+
+function insertTextAtCursor(target, text) {
+  const selection = window.getSelection();
+  if (!selection || selection.rangeCount === 0) {
+    target.textContent += text;
+    return;
+  }
+
+  const range = selection.getRangeAt(0);
+  if (!target.contains(range.commonAncestorContainer)) {
+    target.textContent += text;
+    return;
+  }
+
+  range.deleteContents();
+  const textNode = document.createTextNode(text);
+  range.insertNode(textNode);
+  range.setStartAfter(textNode);
+  range.collapse(true);
+  selection.removeAllRanges();
+  selection.addRange(range);
+}
+
+function clearIfEmpty(target) {
+  if (!normalizeAnswerText(target.innerText || '')) {
+    target.textContent = '';
   }
 }
 
-// ---- サンプル入力 ----
-const SAMPLE = {
-  name: 'えいけん',
-  oshi: '◯◯◯',
-  q1: '深夜にたまたまYouTubeのおすすめに出てきた動画。タイトルも知らないまま再生したら、歌い出しの一声で手が止まった。',
-  q2: '武道館のアンコール。真っ白な照明の中、一人でマイクを握って「ありがとう」と言ったあの瞬間。泣いているのに声が揺れなかった。',
-  q3: '「そっか、そういう日が来るんだ」。泣くより先に、不思議と静かな気持ちになった。',
-  q4: '緊張するとまばたきが多くなるところ。本番前の動画でいつもそれが出て、完璧に見せようとしているのがわかって、そこが一番好きだった。',
-  q5: '「応援してる」って言いながら、いちばん大事な最終公演を仕事を理由に諦めたこと。あのとき行けばよかった。',
-  q6: '何かを好きだと言うことを、恥ずかしいと思わなくなった。それだけで、生きやすくなった。',
-  q7: 'あなたのことが好きで本当によかった。あなたの歌があったから、しんどかった夜をいくつも越えられた。これだけは、ちゃんと伝えたかった。これからのあなたの毎日が、どうか穏やかでありますように。',
-};
+document.querySelectorAll('.qa-item .a[contenteditable="true"]').forEach((el) => {
+  el.addEventListener('input', () => {
+    clearIfEmpty(el);
+    updateCardAndStatus();
+  });
 
-document.getElementById('btnSample').addEventListener('click', () => {
-  for (const [id, val] of Object.entries(SAMPLE)) {
-    const el = document.getElementById(id);
-    if (el) el.value = val;
-  }
-  updateCard();
-  setStatus('');
-});
-
-// ---- リアルタイム更新 ----
-document.getElementById('mainForm').addEventListener('input', () => {
-  updateCard();
-  setStatus('');
+  el.addEventListener('paste', (event) => {
+    event.preventDefault();
+    const text = event.clipboardData?.getData('text/plain') || '';
+    el.focus();
+    insertTextAtCursor(el, text);
+    clearIfEmpty(el);
+    updateCardAndStatus();
+  });
 });
 
 // 初期表示
-updateCard();
+updateCardAndStatus();
 
 // ---- 画像を保存 ----
 document.getElementById('btnSave').addEventListener('click', async () => {
@@ -587,7 +546,7 @@ document.getElementById('btnSave').addEventListener('click', async () => {
     const dataUrl = await modernScreenshot.domToPng(card, { scale });
     const a = document.createElement('a');
     a.href = dataUrl;
-    a.download = `${getVal('oshi') || 'card'}.png`;
+    a.download = `${getAnswerVal(2) || 'card'}.png`;
     a.click();
     setStatus('保存しました', 'ok');
   } catch (e) {
@@ -599,18 +558,11 @@ document.getElementById('btnSave').addEventListener('click', async () => {
 
 // ---- テキストをコピー ----
 document.getElementById('btnCopy').addEventListener('click', async () => {
-  const name = getVal('name');
-  const oshi = getVal('oshi');
-
   const lines = [];
-  if (oshi) lines.push(`To: ${oshi}`);
-  if (name) lines.push(`from ${name}`);
-  if (lines.length) lines.push('');
-
-  for (const [id, label] of Object.entries(Q_LABELS)) {
-    const val = getVal(`q${id}`);
+  for (const item of QA_ITEMS) {
+    const val = getAnswerVal(item.qaId);
     if (val) {
-      lines.push(label);
+      lines.push(item.label);
       lines.push(`→ ${val}`);
       lines.push('');
     }
