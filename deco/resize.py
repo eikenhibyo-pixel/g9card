@@ -11,10 +11,10 @@ SAMPLE_DIR = '../../sample/proto'
 # (ファイル名, 出力名, 左右反転, max_px, bbox閾値, contrast, color)
 # 白背景はカード背景(#FFFCF8)とほぼ同色なので変換不要。クロップ＋リサイズのみ
 IMAGES = [
-    ('bird.jpg',   'deco-tl-bird.png',   False, 85, 8,  1.0, 1.0, None),
-    ('rabbit.jpg', 'deco-tr-rabbit.png', True,  50, 8,  1.0, 1.0, None),
-    ('dog.jpg',    'deco-bl-dog.png',    False, 55, 25, 1.0, 1.0, 220),  # チェッカー除去+小さめ
-    ('cat.jpg',    'deco-br-cat.png',    False, 60, 8,  1.0, 1.0, None),
+    ('bird.jpg',   'deco-tl-bird.png',   False, 68, 8,  1.0, 1.0, None),
+    ('rabbit.jpg', 'deco-tr-rabbit.png', True,  62, 8,  1.0, 1.0, None),
+    ('dog.jpg',    'deco-bl-dog.png',    False, 65, 25, 1.0, 1.0, 220),
+    ('cat.jpg',    'deco-br-cat.png',    False, 72, 8,  1.0, 1.0, None),
 ]
 
 def find_animal_bbox(img, threshold=20):
