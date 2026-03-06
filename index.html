@@ -55,9 +55,9 @@
       height: 620px;
       background-color: #FFFCF8;
       background-image: url('./samplepic/58b1da54-3ef2-4f84-9dfd-a947acf44329.jpg');
-      background-size: auto;
-      background-repeat: repeat;
-      background-position: 0 0;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
       border: 1px solid rgba(176, 74, 74, 0.15);
       border-radius: 12px;
       padding: 28px 24px 28px;
@@ -80,9 +80,9 @@
     }
     .sheet-title {
       font-family: 'Noto Serif JP', serif;
-      font-size: 14px;
+      font-size: 16px;
       line-height: 1.5;
-      color: #B04A4A;
+      color: #8C3333;
       display: block;
       padding: 0 8px;
     }
@@ -97,22 +97,26 @@
       font-family: 'Noto Serif JP', serif;
       font-size: 10px;
       letter-spacing: 0.08em;
-      color: #8C7E74;
+      color: #4A3E38;
       margin-bottom: 3px;
-      border-bottom: 1px solid rgba(140, 126, 116, 0.2);
+      border-bottom: 1px solid rgba(140, 126, 116, 0.35);
       width: fit-content;
       padding-bottom: 1px;
+      text-shadow: 0 0 8px rgba(255,252,248,0.95), 0 0 4px rgba(255,252,248,0.95);
     }
     .qa-item .a {
       font-size: 10px;
       color: #2A2420;
+      text-shadow: 0 0 8px rgba(255,252,248,0.95), 0 0 4px rgba(255,252,248,0.95);
       line-height: 1.6;
-      border-left: 2px solid rgba(176, 74, 74, 0.35);
-      padding-left: 8px;
+      border-left: 2px solid rgba(176, 74, 74, 0.5);
+      padding: 3px 8px;
       white-space: pre-wrap;
       word-break: break-word;
       min-height: 1.4em;
       outline: none;
+      background: rgba(255, 252, 248, 0.35);
+      border-radius: 3px;
     }
     .qa-item .a:empty::before {
       content: attr(data-placeholder);
@@ -180,7 +184,7 @@
       position: absolute;
       pointer-events: none;
       line-height: 0;
-      opacity: 0.8;
+      opacity: 0.45;
     }
     .deco-tl { top: 0; left: 0; }
     .deco-tr { top: 0; right: 0; }
@@ -194,7 +198,7 @@
 
   <!-- カードプレビュー（直接入力） -->
   <div class="col-preview">
-    <p class="edit-hint">カードの回答欄をタップして直接入力</p>
+<p class="edit-hint">カードの回答欄をタップして直接入力</p>
     <div class="card-wrapper">
       <div id="card">
         <div class="accent-bar"></div>
