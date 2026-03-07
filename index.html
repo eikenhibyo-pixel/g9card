@@ -176,6 +176,31 @@
       margin-bottom: 10px;
     }
 
+    #shareGuide {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .share-guide-text {
+      font-size: 13px;
+      color: #2a7d2a;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .share-guide-btn {
+      display: block;
+      text-decoration: none;
+      text-align: center;
+      padding: 13px 8px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .share-guide-hint {
+      font-size: 11px;
+      color: #8C7E74;
+    }
+
     /* ---- 装飾要素 ---- */
     .deco-corner {
       position: absolute;
@@ -283,6 +308,12 @@
       <button class="btn-action btn-save" id="btnSave">画像を保存</button>
       <button class="btn-action btn-share" id="btnShare">Xに投稿</button>
       <button class="btn-action btn-copy" id="btnCopy">テキストをコピー</button>
+    </div>
+
+    <div id="shareGuide" hidden>
+      <p class="share-guide-text">画像をコピーしました</p>
+      <a id="shareGuideLink" href="https://x.com/intent/post" target="_blank" rel="noopener" class="btn-action btn-share share-guide-btn">X投稿画面を開く</a>
+      <p class="share-guide-hint">投稿画面で Ctrl+V（スマホは長押し→ペースト）で画像を添付できます</p>
     </div>
   </div>
 
@@ -435,7 +466,7 @@ async function generateCardImage() {
   }
 
   // 背景画像を data URL でインライン注入してからキャプチャ
-  // modernScreenshot は外部 URL のフェッチに失敗するが data URL はそのまま利用できる
+  // modernScreenshot の外部URLフェッチが失敗する環境でも data URL はそのまま利用できる
   const prevBgImage = card.style.backgroundImage;
   let styleTag = null;
   if (bgCardDataUrl) {
@@ -463,10 +494,13 @@ function dataUrlToFile(dataUrl, filename) {
   return new File([u8arr], filename, { type: mime });
 }
 
+function hideShareGuide() { document.getElementById('shareGuide').hidden = true; }
+
 // ---- 画像を保存 ----
 document.getElementById('btnSave').addEventListener('click', async () => {
   const btn = document.getElementById('btnSave');
   btn.disabled = true;
+  hideShareGuide();
   setStatus('生成中...');
 
   try {
@@ -501,14 +535,13 @@ document.getElementById('btnShare').addEventListener('click', async () => {
       await navigator.share({ files: [file] });
       setStatus('シェアしました', 'ok');
     } else {
-      // PC: clipboard.write を先に呼ぶ（document がフォーカスを持っている間に実行）
-      // window.open を先に呼ぶとフォーカスが移りclipboard.writeが NotAllowedError になるため後回し
+      // PC: clipboard.write → ガイドパネルを表示（window.open は<a>タグのユーザークリックに委譲）
       try {
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': file })]);
-        window.open('https://x.com/intent/post', '_blank');
-        setStatus('画像をコピーしました。X投稿画面で Ctrl+V で貼り付けてください', 'ok');
+        setStatus('');
+        document.getElementById('shareGuide').hidden = false;
       } catch (_) {
-        // clipboard.write 非対応 or 拒否 → 画像DL + X投稿画面を開くfallback
+        // clipboard.write 非対応 or 拒否 → 画像DL + X投稿画面を自動で開く
         const a = document.createElement('a');
         a.href = dataUrl; a.download = fileName; a.click();
         window.open('https://x.com/intent/post', '_blank');
@@ -525,6 +558,7 @@ document.getElementById('btnShare').addEventListener('click', async () => {
 
 // ---- テキストをコピー ----
 document.getElementById('btnCopy').addEventListener('click', async () => {
+  hideShareGuide();
   const lines = [];
   for (const item of QA_ITEMS) {
     const val = getAnswerVal(item.qaId);
