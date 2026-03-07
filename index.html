@@ -416,26 +416,70 @@ async function generateCardImage() {
   const scale = 900 / card.offsetWidth; // 出力幅 900px 固定
   if (document.fonts?.ready) await document.fonts.ready;
 
-  // CSSのbackground-imageをdata URLに変換してインラインセット
-  // modernScreenshotが相対パスの画像フェッチに失敗するケースを回避するため
-  const bgUrl = './samplepic/58b1da54-3ef2-4f84-9dfd-a947acf44329.jpg';
-  const prevBg = card.style.backgroundImage;
-  try {
-    const res = await fetch(bgUrl);
-    const blob = await res.blob();
-    const bgDataUrl = await new Promise((resolve) => {
-      const fr = new FileReader();
-      fr.onload = () => resolve(fr.result);
-      fr.readAsDataURL(blob);
-    });
-    card.style.backgroundImage = `url('${bgDataUrl}')`;
-  } catch (_) { /* フェッチ失敗時はCSSのまま進む */ }
+  const w = Math.round(card.offsetWidth * scale);
+  const h = Math.round(card.offsetHeight * scale);
 
+  // modernScreenshotはCSSのbackground-image URLフェッチに失敗するため
+  // カード背景を一時除去してDOMキャプチャし、Canvasで背景画像と合成する
+  const prevBgColor = card.style.backgroundColor;
+  const prevBgImage = card.style.backgroundImage;
+  card.style.backgroundColor = 'transparent';
+  card.style.backgroundImage = 'none';
+
+  let domDataUrl;
   try {
-    return await modernScreenshot.domToPng(card, { scale });
+    domDataUrl = await modernScreenshot.domToPng(card, { scale, backgroundColor: null });
   } finally {
-    card.style.backgroundImage = prevBg;
+    card.style.backgroundColor = prevBgColor;
+    card.style.backgroundImage = prevBgImage;
   }
+
+  // Canvasに背景画像 + DOMオーバーレイを合成
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+
+  // 角丸クリップ（border-radius: 12px に対応）
+  const r = 12 * scale;
+  ctx.beginPath();
+  ctx.moveTo(r, 0);
+  ctx.lineTo(w - r, 0);
+  ctx.arcTo(w, 0, w, r, r);
+  ctx.lineTo(w, h - r);
+  ctx.arcTo(w, h, w - r, h, r);
+  ctx.lineTo(r, h);
+  ctx.arcTo(0, h, 0, h - r, r);
+  ctx.lineTo(0, r);
+  ctx.arcTo(0, 0, r, 0, r);
+  ctx.closePath();
+  ctx.clip();
+
+  // 背景色
+  ctx.fillStyle = '#FFFCF8';
+  ctx.fillRect(0, 0, w, h);
+
+  // 背景画像（失敗しても続行）
+  try {
+    const bgImg = await new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = './samplepic/58b1da54-3ef2-4f84-9dfd-a947acf44329.jpg';
+    });
+    ctx.drawImage(bgImg, 0, 0, w, h);
+  } catch (_) {}
+
+  // DOMオーバーレイ
+  const domImg = await new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = domDataUrl;
+  });
+  ctx.drawImage(domImg, 0, 0);
+
+  return canvas.toDataURL('image/png');
 }
 
 function dataUrlToFile(dataUrl, filename) {
@@ -478,11 +522,18 @@ document.getElementById('btnShare').addEventListener('click', async () => {
     const fileName = `${getAnswerVal(2) || 'card'}.png`;
     const file = dataUrlToFile(dataUrl, fileName);
 
-    // 画像を保存してX投稿画面を開く（OSシェアシートは使わない）
-    const a = document.createElement('a');
-    a.href = dataUrl; a.download = fileName; a.click();
-    window.open('https://x.com/intent/post', '_blank');
-    setStatus('画像を保存しました。X投稿画面で添付してください', 'ok');
+    // モバイル（iOS/Android）かつ Web Share API 対応: 画像付きシェアシートへ
+    // デスクトップ（Windows/Mac）: X intent URL は画像添付不可のため画像DL + 投稿画面を開く
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if (isMobile && navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file] });
+      setStatus('シェアしました', 'ok');
+    } else {
+      const a = document.createElement('a');
+      a.href = dataUrl; a.download = fileName; a.click();
+      window.open('https://x.com/intent/post', '_blank');
+      setStatus('画像を保存しました。投稿画面で添付してください', 'ok');
+    }
   } catch (e) {
     if (e.name !== 'AbortError') setStatus(`エラー: ${e.message}`, 'err');
     else setStatus('');
@@ -496,11 +547,9 @@ document.getElementById('btnCopy').addEventListener('click', async () => {
   const lines = [];
   for (const item of QA_ITEMS) {
     const val = getAnswerVal(item.qaId);
-    if (val) {
-      lines.push(item.label);
-      lines.push(`→ ${val}`);
-      lines.push('');
-    }
+    lines.push(item.label);
+    lines.push(`→ ${val}`);
+    lines.push('');
   }
 
   const text = lines.join('\n').trimEnd();
