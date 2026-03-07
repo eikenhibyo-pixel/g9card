@@ -440,13 +440,20 @@ document.querySelectorAll('.qa-item .a[contenteditable="true"]').forEach((el) =>
 // 初期表示
 updateCardAndStatus();
 
-// 背景画像をページ読み込み時に data URL として先取得
-// generateCardImage 内でインライン注入し、modernScreenshot の外部フェッチを回避する
+// 背景画像を data URL として取得するヘルパー
+// http/https: fetch（CORSキャッシュ汚染を回避）
+// file://: Chromeはfetchをブロックするため new Image → canvas で変換
 const BG_IMG_URL = './samplepic/58b1da54-3ef2-4f84-9dfd-a947acf44329.jpg';
 let bgCardDataUrl = null;
-fetch(BG_IMG_URL).then(r => r.blob()).then(blob => new Promise(resolve => {
-  const fr = new FileReader(); fr.onload = () => resolve(fr.result); fr.readAsDataURL(blob);
-})).then(dataUrl => { bgCardDataUrl = dataUrl; }).catch(() => {});
+
+async function loadBgAsDataUrl() {
+  const blob = await fetch(BG_IMG_URL).then(r => r.blob());
+  return await new Promise(resolve => {
+    const fr = new FileReader(); fr.onload = () => resolve(fr.result); fr.readAsDataURL(blob);
+  });
+}
+
+loadBgAsDataUrl().then(dataUrl => { bgCardDataUrl = dataUrl; }).catch(() => {});
 
 // ---- 共通: カード画像生成 ----
 async function generateCardImage() {
@@ -455,14 +462,9 @@ async function generateCardImage() {
   const scale = 900 / card.offsetWidth; // 出力幅 900px 固定
   if (document.fonts?.ready) await document.fonts.ready;
 
-  // 未取得の場合はここで取得
+  // 未取得の場合はここで取得（ページ読み込み時の先取得が間に合わなかった場合）
   if (!bgCardDataUrl) {
-    try {
-      const blob = await fetch(BG_IMG_URL).then(r => r.blob());
-      bgCardDataUrl = await new Promise(resolve => {
-        const fr = new FileReader(); fr.onload = () => resolve(fr.result); fr.readAsDataURL(blob);
-      });
-    } catch (_) {}
+    bgCardDataUrl = await loadBgAsDataUrl().catch(() => null);
   }
 
   // 背景画像を data URL でインライン注入してからキャプチャ
