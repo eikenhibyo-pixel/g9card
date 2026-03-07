@@ -460,14 +460,22 @@ async function generateCardImage() {
   ctx.fillRect(0, 0, w, h);
 
   // 背景画像（失敗しても続行）
+  // new Image() だとキャッシュ起因でcanvasがtaintedになるため
+  // fetch → createObjectURL（blob: URL は常に同一オリジン扱い）で回避する
   try {
-    const bgImg = await new Promise((resolve, reject) => {
-      const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = reject;
-      img.src = './samplepic/58b1da54-3ef2-4f84-9dfd-a947acf44329.jpg';
-    });
-    ctx.drawImage(bgImg, 0, 0, w, h);
+    const bgBlob = await fetch('./samplepic/58b1da54-3ef2-4f84-9dfd-a947acf44329.jpg').then(r => r.blob());
+    const bgObjUrl = URL.createObjectURL(bgBlob);
+    try {
+      const bgImg = await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = bgObjUrl;
+      });
+      ctx.drawImage(bgImg, 0, 0, w, h);
+    } finally {
+      URL.revokeObjectURL(bgObjUrl);
+    }
   } catch (_) {}
 
   // DOMオーバーレイ
