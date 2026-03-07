@@ -8,13 +8,13 @@ import os
 
 SAMPLE_DIR = '../../sample/proto'
 
-# (ファイル名, 出力名, 左右反転, max_px, bbox閾値, contrast, color)
-# 白背景はカード背景(#FFFCF8)とほぼ同色なので変換不要。クロップ＋リサイズのみ
+# (ファイル名, 出力名, 左右反転, max_px, bbox閾値, contrast, color, white→alpha閾値)
+# 白背景を滑らかに透過変換（水彩の滲みエッジに対応）
 IMAGES = [
-    ('bird.jpg',   'deco-tl-bird.png',   False, 68, 8,  1.0, 1.0, None),
-    ('rabbit.jpg', 'deco-tr-rabbit.png', True,  62, 8,  1.0, 1.0, None),
-    ('dog.jpg',    'deco-bl-dog.png',    False, 65, 25, 1.0, 1.0, 220),
-    ('cat.jpg',    'deco-br-cat.png',    False, 72, 8,  1.0, 1.0, None),
+    ('bird.jpg',   'deco-tl-bird.png',   False, 40, 8,  1.0, 1.0, 30),
+    ('rabbit.jpg', 'deco-tr-rabbit.png', False, 44, 8,  1.0, 1.0, 30),
+    ('dog.jpg',    'deco-bl-dog.png',    False, 50, 25, 1.0, 1.0, 30),
+    ('cat.png',    'deco-br-cat.png',    False, 72, 8,  1.0, 1.0, 30),
 ]
 
 def find_animal_bbox(img, threshold=20):
@@ -65,7 +65,7 @@ def process(src, dst, flip, max_px, bbox_thresh, contrast, color, alpha_cutoff=N
     if color != 1.0:
         img = ImageEnhance.Color(img).enhance(color)
     if alpha_cutoff is not None:
-        img = hard_cutoff_alpha(img, alpha_cutoff)
+        img = remove_white_to_alpha(img, alpha_cutoff)
     if flip:
         img = img.transpose(Image.FLIP_LEFT_RIGHT)
     img.thumbnail((max_px, max_px), Image.LANCZOS)
