@@ -4,6 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>推しが卒業するときに埋める9つの設問</title>
+  <meta name="description" content="推しの卒業を9つの設問で振り返り、カード画像として保存・シェアできるツール">
+  <meta property="og:title" content="推しが卒業するときに埋める9つの設問">
+  <meta property="og:description" content="推しの卒業を9つの設問で振り返り、カード画像として保存・シェアできるツール">
+  <meta property="og:image" content="https://eikenhibyo-pixel.github.io/oshi-template-proto/deco/preview.png">
+  <meta property="og:url" content="https://eikenhibyo-pixel.github.io/oshi-template-proto/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="推しが卒業するときに埋める9つの設問">
+  <meta name="twitter:image" content="https://eikenhibyo-pixel.github.io/oshi-template-proto/deco/preview.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
   <!-- Bunny Fonts: Google Fonts の代替（IP送信なし・SIL OFL） -->
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link href="https://fonts.bunny.net/css?family=noto-sans-jp:400,700|noto-serif-jp:400,700&display=swap" rel="stylesheet">
@@ -96,7 +106,7 @@
 
     .qa-item .q {
       font-family: 'Noto Serif JP', serif;
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: 0.08em;
       color: #4A3E38;
       margin-bottom: 3px;
@@ -106,7 +116,7 @@
       text-shadow: 0 0 12px rgba(255,252,248,1), 0 0 8px rgba(255,252,248,1), 0 0 4px rgba(255,252,248,1), 0 0 2px rgba(255,252,248,1);
     }
     .qa-item .a {
-      font-size: 10px;
+      font-size: 11px;
       color: #2A2420;
       text-shadow: 0 0 10px rgba(255,252,248,1), 0 0 6px rgba(255,252,248,1), 0 0 3px rgba(255,252,248,1);
       line-height: 1.6;
@@ -122,6 +132,16 @@
     .qa-item .a:empty::before {
       content: attr(data-placeholder);
       color: #B9ACA3;
+    }
+    .qa-item .a:hover {
+      background: rgba(255, 252, 248, 0.9);
+    }
+    .qa-item .a:focus-visible {
+      box-shadow: 0 0 0 2px rgba(176, 74, 74, 0.4);
+    }
+    .btn-action:focus-visible {
+      outline: 2px solid #B04A4A;
+      outline-offset: 2px;
     }
 
     /* Q9 最終項目: 入力欄を2行分確保 */
@@ -223,8 +243,7 @@
 
   <!-- カードプレビュー（直接入力） -->
   <div class="col-preview">
-<p class="edit-hint">カードの回答欄をタップして直接入力</p>
-<p class="reset-hint"><a href="#" id="btnReset">回答をリセット</a></p>
+<p class="edit-hint" id="editHint">カードの回答欄をタップして直接入力（0/9）</p>
     <div class="card-wrapper">
       <div id="card">
         <div class="accent-bar"></div>
@@ -259,54 +278,54 @@
 
           <div class="qa-item" id="qa-1">
             <div class="q">Q1. あなたの名前</div>
-            <div class="a" id="qa-1-a" contenteditable="true" spellcheck="false" data-placeholder="ハンドルネーム可"></div>
+            <div class="a" id="qa-1-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q1の回答" data-placeholder="ハンドルネーム可"></div>
           </div>
 
           <div class="qa-item" id="qa-2">
             <div class="q">Q2. 推しの名前</div>
-            <div class="a" id="qa-2-a" contenteditable="true" spellcheck="false" data-placeholder="ここに入力"></div>
+            <div class="a" id="qa-2-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q2の回答" data-placeholder="ここに入力"></div>
           </div>
 
           <div class="qa-item" id="qa-3">
             <div class="q">Q3. 推しを最初に知ったきっかけ</div>
-            <div class="a" id="qa-3-a" contenteditable="true" spellcheck="false" data-placeholder="ここに入力"></div>
+            <div class="a" id="qa-3-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q3の回答" data-placeholder="ここに入力"></div>
           </div>
 
           <div class="qa-item" id="qa-4">
             <div class="q">Q4. 推しのここが一番好き</div>
-            <div class="a" id="qa-4-a" contenteditable="true" spellcheck="false" data-placeholder="ここに入力"></div>
+            <div class="a" id="qa-4-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q4の回答" data-placeholder="ここに入力"></div>
           </div>
 
           <div class="qa-item" id="qa-5">
             <div class="q">Q5. 卒業／終幕を知ったとき、心の中で最初に浮かんだ言葉</div>
-            <div class="a" id="qa-5-a" contenteditable="true" spellcheck="false" data-placeholder="ここに入力"></div>
+            <div class="a" id="qa-5-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q5の回答" data-placeholder="ここに入力"></div>
           </div>
 
           <div class="qa-item" id="qa-6">
             <div class="q">Q6. 「実はそこが一番好きだった」と思う推しの"不完全さ"</div>
-            <div class="a" id="qa-6-a" contenteditable="true" spellcheck="false" data-placeholder="ここに入力"></div>
+            <div class="a" id="qa-6-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q6の回答" data-placeholder="ここに入力"></div>
           </div>
 
           <div class="qa-item" id="qa-7">
             <div class="q">Q7. 当時は言えなかった、今だから推しに伝えたい「ごめん」</div>
-            <div class="a" id="qa-7-a" contenteditable="true" spellcheck="false" data-placeholder="ここに入力"></div>
+            <div class="a" id="qa-7-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q7の回答" data-placeholder="ここに入力"></div>
           </div>
 
           <div class="qa-item" id="qa-8">
             <div class="q">Q8. 推しのおかげで、自分が一番変わったと思うところ</div>
-            <div class="a" id="qa-8-a" contenteditable="true" spellcheck="false" data-placeholder="ここに入力"></div>
+            <div class="a" id="qa-8-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q8の回答" data-placeholder="ここに入力"></div>
           </div>
 
           <div class="qa-item" id="qa-9">
             <div class="q">Q9. 全部ひっくるめて今のあなたが推しに送りたい一言</div>
-            <div class="a" id="qa-9-a" contenteditable="true" spellcheck="false" data-placeholder="ここに入力"></div>
+            <div class="a" id="qa-9-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q9の回答" data-placeholder="ここに入力"></div>
           </div>
 
         </div>
       </div>
     </div>
 
-    <div id="statusMsg"></div>
+    <div id="statusMsg" role="status" aria-live="polite"></div>
 
     <div class="action-btns">
       <button class="btn-action btn-save" id="btnSave">画像を保存</button>
@@ -314,9 +333,11 @@
       <button class="btn-action btn-copy" id="btnCopy">テキストをコピー</button>
     </div>
 
-    <div id="shareGuide" hidden>
-      <p class="share-guide-text">投稿画面で Ctrl+V して画像を貼り付けてください</p>
-      <a id="shareGuideLink" href="https://x.com/intent/post" target="_blank" rel="noopener" class="btn-action btn-share share-guide-btn">X投稿画面を開く</a>
+    <p class="reset-hint"><a href="#" id="btnReset" role="button">回答をリセット</a></p>
+
+    <div id="shareGuide" hidden aria-live="polite">
+      <p class="share-guide-text">投稿画面で <kbd id="pasteShortcut">Ctrl+V</kbd> して画像を貼り付けてください</p>
+      <a id="shareGuideLink" href="https://x.com/intent/post?text=%23推し卒業カード" target="_blank" rel="noopener" class="btn-action btn-share share-guide-btn">X投稿画面を開く</a>
       <p class="share-guide-hint">画像はクリップボードにコピー済みです</p>
     </div>
   </div>
@@ -341,8 +362,8 @@ const QA_ITEMS = [
   { qaId: 9, label: 'Q9. 全部ひっくるめて今のあなたが推しに送りたい一言' },
 ];
 
-const ANSWER_FONT_MAX = 10;
-const ANSWER_FONT_MIN = 8;
+const ANSWER_FONT_MAX = 11;
+const ANSWER_FONT_MIN = 9;
 const ANSWER_FONT_STEP = 0.5;
 const CARD_OVERFLOW_TOLERANCE = 1;
 
@@ -423,6 +444,9 @@ function setActionButtonsDisabled(disabled) {
 
 function updateCardAndStatus() {
   const isOverflowing = fitAnswerFontSizeToCard();
+  const filledCount = QA_ITEMS.filter(({ qaId }) => getAnswerVal(qaId) !== '').length;
+  const editHint = document.getElementById('editHint');
+  if (editHint) editHint.textContent = `カードの回答欄をタップして直接入力（${filledCount}/9）`;
   if (isOverflowing) {
     setStatus('警告: 文字量が多いためカード枠からはみ出しています。回答を短くしてください', 'warn');
     setActionButtonsDisabled(true);
@@ -460,11 +484,15 @@ function clearIfEmpty(target) {
   }
 }
 
+let inputDebounceTimer = null;
 document.querySelectorAll('.qa-item .a[contenteditable="true"]').forEach((el) => {
   el.addEventListener('input', () => {
     clearIfEmpty(el);
-    saveAnswers();
-    updateCardAndStatus();
+    if (inputDebounceTimer) clearTimeout(inputDebounceTimer);
+    inputDebounceTimer = setTimeout(() => {
+      saveAnswers();
+      updateCardAndStatus();
+    }, 300);
   });
 
   el.addEventListener('paste', (event) => {
@@ -478,6 +506,10 @@ document.querySelectorAll('.qa-item .a[contenteditable="true"]').forEach((el) =>
   });
 
   el.addEventListener('keydown', (event) => {
+    if (event.ctrlKey && ['b','i','u'].includes(event.key.toLowerCase())) {
+      event.preventDefault();
+      return;
+    }
     if (event.key === 'Enter') {
       event.preventDefault();
       insertTextAtCursor(el, '\n');
@@ -596,7 +628,7 @@ document.getElementById('btnShare').addEventListener('click', async () => {
 
     if (isMobile && navigator.canShare?.({ files: [file] })) {
       // モバイル: Web Share API で画像付きシェア
-      await navigator.share({ files: [file] });
+      await navigator.share({ files: [file], title: '推しの卒業カード', text: '#推し卒業カード' });
       setStatus('シェアしました', 'ok');
     } else {
       // PC: clipboard.write → ガイドパネルを表示（window.open は<a>タグのユーザークリックに委譲）
@@ -608,7 +640,7 @@ document.getElementById('btnShare').addEventListener('click', async () => {
         // clipboard.write 非対応 or 拒否 → 画像DL + X投稿画面を自動で開く
         const a = document.createElement('a');
         a.href = dataUrl; a.download = fileName; a.click();
-        window.open('https://x.com/intent/post', '_blank');
+        window.open('https://x.com/intent/post?text=%23推し卒業カード', '_blank');
         setStatus('画像を保存しました。X投稿画面で添付してください', 'ok');
       }
     }
@@ -629,6 +661,12 @@ document.getElementById('btnReset').addEventListener('click', (e) => {
   localStorage.removeItem(STORAGE_KEY);
   updateCardAndStatus();
 });
+
+// Mac/iOS では Ctrl+V → ⌘V に表示切替
+if (/Mac|iPhone|iPad|iPod/.test(navigator.platform)) {
+  const pasteShortcut = document.getElementById('pasteShortcut');
+  if (pasteShortcut) pasteShortcut.textContent = '⌘V';
+}
 
 // ---- テキストをコピー ----
 document.getElementById('btnCopy').addEventListener('click', async () => {
