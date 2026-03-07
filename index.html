@@ -163,6 +163,8 @@
     }
     .btn-save { background: #2A2420; color: #fff; }
     .btn-save:active { background: #3D3430; }
+    .btn-share { background: #1D9BF0; color: #fff; }
+    .btn-share:active { background: #1a8cd8; }
     .btn-copy { background: #FFFCF8; color: #2A2420; border: 1.5px solid #C8B8B0; }
     .btn-copy:active { background: #F0E8E0; }
     .btn-action:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -279,6 +281,7 @@
 
     <div class="action-btns">
       <button class="btn-action btn-save" id="btnSave">画像を保存</button>
+      <button class="btn-action btn-share" id="btnShare">Xに投稿</button>
       <button class="btn-action btn-copy" id="btnCopy">テキストをコピー</button>
     </div>
   </div>
@@ -406,6 +409,24 @@ document.querySelectorAll('.qa-item .a[contenteditable="true"]').forEach((el) =>
 // 初期表示
 updateCardAndStatus();
 
+// ---- 共通: カード画像生成 ----
+async function generateCardImage() {
+  if (typeof modernScreenshot === 'undefined') throw new Error('ライブラリが読み込まれていません');
+  const card = document.getElementById('card');
+  const scale = 900 / card.offsetWidth; // 出力幅 900px 固定
+  if (document.fonts?.ready) await document.fonts.ready;
+  return await modernScreenshot.domToPng(card, { scale });
+}
+
+function dataUrlToFile(dataUrl, filename) {
+  const arr = dataUrl.split(',');
+  const mime = arr[0].match(/:(.*?);/)[1];
+  const bstr = atob(arr[1]);
+  const u8arr = new Uint8Array(bstr.length);
+  for (let i = 0; i < bstr.length; i++) u8arr[i] = bstr.charCodeAt(i);
+  return new File([u8arr], filename, { type: mime });
+}
+
 // ---- 画像を保存 ----
 document.getElementById('btnSave').addEventListener('click', async () => {
   const btn = document.getElementById('btnSave');
@@ -413,12 +434,7 @@ document.getElementById('btnSave').addEventListener('click', async () => {
   setStatus('生成中...');
 
   try {
-    if (typeof modernScreenshot === 'undefined') throw new Error('ライブラリが読み込まれていません');
-    const card  = document.getElementById('card');
-    const scale = 900 / card.offsetWidth; // 出力幅 900px 固定
-    if (document.fonts?.ready) await document.fonts.ready;
-
-    const dataUrl = await modernScreenshot.domToPng(card, { scale });
+    const dataUrl = await generateCardImage();
     const a = document.createElement('a');
     a.href = dataUrl;
     a.download = `${getAnswerVal(2) || 'card'}.png`;
@@ -426,6 +442,36 @@ document.getElementById('btnSave').addEventListener('click', async () => {
     setStatus('保存しました', 'ok');
   } catch (e) {
     setStatus(`エラー: ${e.message}`, 'err');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// ---- Xに投稿 ----
+document.getElementById('btnShare').addEventListener('click', async () => {
+  const btn = document.getElementById('btnShare');
+  btn.disabled = true;
+  setStatus('生成中...');
+
+  try {
+    const dataUrl = await generateCardImage();
+    const fileName = `${getAnswerVal(2) || 'card'}.png`;
+    const file = dataUrlToFile(dataUrl, fileName);
+
+    if (navigator.canShare?.({ files: [file] })) {
+      // Web Share API (files) 対応環境（主にモバイル）: OSシェアシート経由でX添付
+      await navigator.share({ files: [file] });
+      setStatus('シェアしました', 'ok');
+    } else {
+      // fallback: 画像DL + X投稿画面を開く（PC等）
+      const a = document.createElement('a');
+      a.href = dataUrl; a.download = fileName; a.click();
+      window.open('https://x.com/intent/post', '_blank');
+      setStatus('画像を保存しました。X投稿画面で添付してください', 'ok');
+    }
+  } catch (e) {
+    if (e.name !== 'AbortError') setStatus(`エラー: ${e.message}`, 'err');
+    else setStatus('');
   } finally {
     btn.disabled = false;
   }
