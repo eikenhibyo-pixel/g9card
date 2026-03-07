@@ -415,7 +415,27 @@ async function generateCardImage() {
   const card = document.getElementById('card');
   const scale = 900 / card.offsetWidth; // 出力幅 900px 固定
   if (document.fonts?.ready) await document.fonts.ready;
-  return await modernScreenshot.domToPng(card, { scale });
+
+  // CSSのbackground-imageをdata URLに変換してインラインセット
+  // modernScreenshotが相対パスの画像フェッチに失敗するケースを回避するため
+  const bgUrl = './samplepic/58b1da54-3ef2-4f84-9dfd-a947acf44329.jpg';
+  const prevBg = card.style.backgroundImage;
+  try {
+    const res = await fetch(bgUrl);
+    const blob = await res.blob();
+    const bgDataUrl = await new Promise((resolve) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(fr.result);
+      fr.readAsDataURL(blob);
+    });
+    card.style.backgroundImage = `url('${bgDataUrl}')`;
+  } catch (_) { /* フェッチ失敗時はCSSのまま進む */ }
+
+  try {
+    return await modernScreenshot.domToPng(card, { scale });
+  } finally {
+    card.style.backgroundImage = prevBg;
+  }
 }
 
 function dataUrlToFile(dataUrl, filename) {
@@ -458,17 +478,11 @@ document.getElementById('btnShare').addEventListener('click', async () => {
     const fileName = `${getAnswerVal(2) || 'card'}.png`;
     const file = dataUrlToFile(dataUrl, fileName);
 
-    if (navigator.canShare?.({ files: [file] })) {
-      // Web Share API (files) 対応環境（主にモバイル）: OSシェアシート経由でX添付
-      await navigator.share({ files: [file] });
-      setStatus('シェアしました', 'ok');
-    } else {
-      // fallback: 画像DL + X投稿画面を開く（PC等）
-      const a = document.createElement('a');
-      a.href = dataUrl; a.download = fileName; a.click();
-      window.open('https://x.com/intent/post', '_blank');
-      setStatus('画像を保存しました。X投稿画面で添付してください', 'ok');
-    }
+    // 画像を保存してX投稿画面を開く（OSシェアシートは使わない）
+    const a = document.createElement('a');
+    a.href = dataUrl; a.download = fileName; a.click();
+    window.open('https://x.com/intent/post', '_blank');
+    setStatus('画像を保存しました。X投稿画面で添付してください', 'ok');
   } catch (e) {
     if (e.name !== 'AbortError') setStatus(`エラー: ${e.message}`, 'err');
     else setStatus('');
@@ -489,8 +503,20 @@ document.getElementById('btnCopy').addEventListener('click', async () => {
     }
   }
 
+  const text = lines.join('\n').trimEnd();
   try {
-    await navigator.clipboard.writeText(lines.join('\n').trimEnd());
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      // fallback: Clipboard API非対応環境（一部モバイルブラウザ等）
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
     setStatus('テキストをコピーしました', 'ok');
   } catch {
     setStatus('コピーできませんでした（ブラウザの設定を確認してください）', 'err');
