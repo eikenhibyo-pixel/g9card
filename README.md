@@ -1,8 +1,8 @@
-# 推し卒業テンプレ (oshi-template-proto)
+# 推し卒業テンプレ (g9card)
 
 推しの卒業・引退に際して気持ちをまとめ、画像として保存・共有できるカード生成ツール。
 
-**公開URL**: https://eikenhibyo-pixel.github.io/oshi-template-proto/
+**公開URL**: https://eikenhibyo-pixel.github.io/g9card/
 
 ---
 
