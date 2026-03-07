@@ -337,7 +337,7 @@
 
     <div id="shareGuide" hidden aria-live="polite">
       <p class="share-guide-text">投稿画面で <kbd id="pasteShortcut">Ctrl+V</kbd> して画像を貼り付けてください</p>
-      <a id="shareGuideLink" href="https://x.com/intent/post?text=%23推し卒業カード" target="_blank" rel="noopener" class="btn-action btn-share share-guide-btn">X投稿画面を開く</a>
+      <a id="shareGuideLink" href="https://x.com/intent/post?text=" target="_blank" rel="noopener" class="btn-action btn-share share-guide-btn">X投稿画面を開く</a>
       <p class="share-guide-hint">画像はクリップボードにコピー済みです</p>
     </div>
   </div>
@@ -584,6 +584,15 @@ function dataUrlToFile(dataUrl, filename) {
   return new File([u8arr], filename, { type: mime });
 }
 
+function getHashtags() {
+  const now = new Date();
+  const cutoff = new Date('2026-04-01T00:00:00+09:00');
+  if (now < cutoff) {
+    return '#東京女子流 #tgsjp #キセキの物語 #推しテンプレ';
+  }
+  return '#推し卒業 #推しテンプレ';
+}
+
 function hideShareGuide() { document.getElementById('shareGuide').hidden = true; }
 
 // ---- 画像を保存 ----
@@ -628,7 +637,7 @@ document.getElementById('btnShare').addEventListener('click', async () => {
 
     if (isMobile && navigator.canShare?.({ files: [file] })) {
       // モバイル: Web Share API で画像付きシェア
-      await navigator.share({ files: [file], title: '推しの卒業カード', text: '#推し卒業カード' });
+      await navigator.share({ files: [file], title: '推しの卒業カード', text: getHashtags() });
       setStatus('シェアしました', 'ok');
     } else {
       // PC: clipboard.write → ガイドパネルを表示（window.open は<a>タグのユーザークリックに委譲）
@@ -640,7 +649,7 @@ document.getElementById('btnShare').addEventListener('click', async () => {
         // clipboard.write 非対応 or 拒否 → 画像DL + X投稿画面を自動で開く
         const a = document.createElement('a');
         a.href = dataUrl; a.download = fileName; a.click();
-        window.open('https://x.com/intent/post?text=%23推し卒業カード', '_blank');
+        window.open('https://x.com/intent/post?text=' + encodeURIComponent(getHashtags()), '_blank');
         setStatus('画像を保存しました。X投稿画面で添付してください', 'ok');
       }
     }
@@ -698,6 +707,10 @@ document.getElementById('btnCopy').addEventListener('click', async () => {
     setStatus('コピーできませんでした（ブラウザの設定を確認してください）', 'err');
   }
 });
+
+// ガイドパネルのXリンクにハッシュタグを設定
+document.getElementById('shareGuideLink').href =
+  'https://x.com/intent/post?text=' + encodeURIComponent(getHashtags());
 </script>
 </body>
 </html>
