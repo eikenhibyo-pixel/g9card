@@ -525,11 +525,7 @@ document.getElementById('btnShare').addEventListener('click', async () => {
   btn.disabled = true;
   setStatus('生成中...');
 
-  // PC: ポップアップブロッカー回避のためユーザージェスチャー直後（同期）に window.open する
-  // モバイルは Web Share API を使うので不要
   const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  let xWin = null;
-  if (!isMobile) xWin = window.open('https://x.com/intent/post', '_blank');
 
   try {
     const dataUrl = await generateCardImage();
@@ -541,19 +537,21 @@ document.getElementById('btnShare').addEventListener('click', async () => {
       await navigator.share({ files: [file] });
       setStatus('シェアしました', 'ok');
     } else {
-      // PC: クリップボードに画像コピー → X投稿画面（xWin）で Ctrl+V
+      // PC: clipboard.write を先に呼ぶ（document がフォーカスを持っている間に実行）
+      // window.open を先に呼ぶとフォーカスが移りclipboard.writeが NotAllowedError になるため後回し
       try {
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': file })]);
+        window.open('https://x.com/intent/post', '_blank');
         setStatus('画像をコピーしました。X投稿画面で Ctrl+V で貼り付けてください', 'ok');
       } catch (_) {
-        // clipboard.write 非対応 or 拒否 → 画像DLにfallback
+        // clipboard.write 非対応 or 拒否 → 画像DL + X投稿画面を開くfallback
         const a = document.createElement('a');
         a.href = dataUrl; a.download = fileName; a.click();
+        window.open('https://x.com/intent/post', '_blank');
         setStatus('画像を保存しました。X投稿画面で添付してください', 'ok');
       }
     }
   } catch (e) {
-    xWin?.close();
     if (e.name !== 'AbortError') setStatus(`エラー: ${e.message}`, 'err');
     else setStatus('');
   } finally {
