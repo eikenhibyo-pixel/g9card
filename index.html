@@ -316,6 +316,7 @@
         <label class="form-label" for="form-9">Q9. 全部ひっくるめて今のあなたが推しに送りたい一言</label>
         <textarea class="form-input" id="form-9" rows="3" placeholder="ここに入力"></textarea>
       </div>
+      <button class="btn-action btn-save" id="btnToPreview" type="button">プレビューで確認する</button>
     </div>
 
     <!-- プレビューモード: カード直接編集（WYSIWYG） -->
@@ -607,10 +608,13 @@ function switchMode(mode) {
   }
   tabForm.classList.toggle('active', mode === 'form');
   tabPreview.classList.toggle('active', mode === 'preview');
+  document.getElementById('btnSave').hidden = (mode === 'form');
+  document.getElementById('btnShare').hidden = (mode === 'form');
 }
 
 tabForm.addEventListener('click', () => switchMode('form'));
 tabPreview.addEventListener('click', () => switchMode('preview'));
+document.getElementById('btnToPreview').addEventListener('click', () => switchMode('preview'));
 
 function insertTextAtCursor(target, text) {
   const selection = window.getSelection();
