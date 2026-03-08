@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="推しが卒業するときに埋める9つの設問">
   <meta name="twitter:image" content="https://eikenhibyo-pixel.github.io/g9card/deco/preview.png">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <link rel="icon" href="./favicon.png" type="image/png">
   <!-- Bunny Fonts: Google Fonts の代替（IP送信なし・SIL OFL） -->
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link href="https://fonts.bunny.net/css?family=noto-sans-jp:400,700|noto-serif-jp:400,700&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@
       max-width: 360px;
       height: 620px;
       background-color: #FFFCF8;
-      background-image: url('./samplepic/58b1da54-3ef2-4f84-9dfd-a947acf44329.jpg');
+      background-image: url('./deco/card-bg.jpg');
       background-size: cover;
       background-repeat: no-repeat;
       background-position: center;
@@ -705,7 +705,7 @@ updateCardAndStatus();
 // 背景画像を data URL として取得するヘルパー
 // http/https: fetch（CORSキャッシュ汚染を回避）
 // file://: Chromeはfetchをブロックするため new Image → canvas で変換
-const BG_IMG_URL = './samplepic/58b1da54-3ef2-4f84-9dfd-a947acf44329.jpg';
+const BG_IMG_URL = './deco/card-bg.jpg';
 let bgCardDataUrl = null;
 
 async function loadBgAsDataUrl() {
