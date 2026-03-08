@@ -190,12 +190,6 @@
     .btn-action:disabled { opacity: 0.45; cursor: not-allowed; }
     #btnCopy { font-size: 12px; white-space: nowrap; }
 
-    .edit-hint {
-      font-size: 12px;
-      color: #8C7E74;
-      text-align: center;
-      margin-bottom: 10px;
-    }
     .reset-hint { font-size: 12px; color: #8C7E74; text-align: center; margin-bottom: 6px; }
     .reset-hint a { color: #B04A4A; text-decoration: underline; }
 
@@ -235,6 +229,38 @@
     .deco-bl { bottom: 0; left: 0; }
     .deco-br { bottom: 0; right: 0; }
     .deco-corner img { display: block; opacity: 0.6; mix-blend-mode: multiply; }
+
+    /* ---- 切替タブ ---- */
+    .mode-tabs { display: flex; gap: 0; margin-bottom: 14px; }
+    .mode-tab {
+      flex: 1; padding: 10px; border: 1.5px solid #C8B8B0;
+      background: #FFFCF8; font-size: 14px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .mode-tab:first-child { border-radius: 8px 0 0 8px; }
+    .mode-tab:last-child { border-radius: 0 8px 8px 0; }
+    .mode-tab.active { background: #2A2420; color: #fff; border-color: #2A2420; }
+
+    /* ---- フォーム入力欄 ---- */
+    .col-form { display: flex; flex-direction: column; gap: 12px; }
+    .col-form[hidden] { display: none; }
+    .form-item { display: flex; flex-direction: column; }
+    .form-label {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 13px; color: #4A3E38; margin-bottom: 4px; display: block;
+    }
+    .form-input {
+      width: 100%; font-size: 16px; /* 16px: iOS自動ズーム防止 */
+      font-family: inherit; padding: 10px; border: 1.5px solid #C8B8B0;
+      border-radius: 6px; resize: vertical; line-height: 1.6;
+      background: #FFFCF8;
+    }
+    .form-input:focus { outline: none; box-shadow: 0 0 0 2px rgba(176,74,74,0.4); }
+
+    /* ---- プレビューモードのヒント ---- */
+    .preview-hint {
+      font-size: 12px; color: #8C7E74; text-align: center; margin-bottom: 10px;
+    }
   </style>
 </head>
 <body>
@@ -243,87 +269,139 @@
 
   <!-- カードプレビュー（直接入力） -->
   <div class="col-preview">
-<p class="edit-hint" id="editHint">カードの回答欄をタップして直接入力（0/9）</p>
-    <div class="card-wrapper">
-      <div id="card">
-        <div class="accent-bar"></div>
 
-        <!-- 花コーナー装飾（各隅に動物を忍ばせています） -->
+    <!-- 切替タブ: 常に表示 -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="tabPreview">プレビュー</button>
+      <button class="mode-tab" id="tabForm">入力</button>
+    </div>
 
-        <!-- 左上: 鳥 -->
-        <span class="deco-corner deco-tl" aria-hidden="true">
-          <img src="./deco/deco-tl-bird.png" alt="">
-        </span>
+    <p class="reset-hint"><a href="#" id="btnReset" role="button">回答をリセット</a></p>
 
-        <!-- 右上: うさぎ -->
-        <span class="deco-corner deco-tr" aria-hidden="true">
-          <img src="./deco/deco-tr-rabbit.png" alt="">
-        </span>
-
-        <!-- 左下: 猫 -->
-        <span class="deco-corner deco-bl" aria-hidden="true">
-          <img src="./deco/deco-bl-dog.png" alt="">
-        </span>
-
-        <!-- 右下: 犬 -->
-        <span class="deco-corner deco-br" aria-hidden="true">
-          <img src="./deco/deco-br-cat.png" alt="">
-        </span>
-
-        <div class="card-header">
-          <span class="sheet-title" id="sheetTitle">推しが卒業するときに埋める9つの設問</span>
-        </div>
-
-        <div class="qa-list" id="qaList">
-
-          <div class="qa-item" id="qa-1">
-            <div class="q">Q1. あなたの名前</div>
-            <div class="a" id="qa-1-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q1の回答" data-placeholder="ハンドルネーム可"></div>
-          </div>
-
-          <div class="qa-item" id="qa-2">
-            <div class="q">Q2. 推しの名前</div>
-            <div class="a" id="qa-2-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q2の回答" data-placeholder="ここに入力"></div>
-          </div>
-
-          <div class="qa-item" id="qa-3">
-            <div class="q">Q3. 推しを最初に知ったきっかけ</div>
-            <div class="a" id="qa-3-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q3の回答" data-placeholder="ここに入力"></div>
-          </div>
-
-          <div class="qa-item" id="qa-4">
-            <div class="q">Q4. 推しのここが一番好き</div>
-            <div class="a" id="qa-4-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q4の回答" data-placeholder="ここに入力"></div>
-          </div>
-
-          <div class="qa-item" id="qa-5">
-            <div class="q">Q5. 卒業／終幕を知ったとき、心の中で最初に浮かんだ言葉</div>
-            <div class="a" id="qa-5-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q5の回答" data-placeholder="ここに入力"></div>
-          </div>
-
-          <div class="qa-item" id="qa-6">
-            <div class="q">Q6. 「実はそこが一番好きだった」と思う推しの"不完全さ"</div>
-            <div class="a" id="qa-6-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q6の回答" data-placeholder="ここに入力"></div>
-          </div>
-
-          <div class="qa-item" id="qa-7">
-            <div class="q">Q7. 当時は言えなかった、今だから推しに伝えたい「ごめん」</div>
-            <div class="a" id="qa-7-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q7の回答" data-placeholder="ここに入力"></div>
-          </div>
-
-          <div class="qa-item" id="qa-8">
-            <div class="q">Q8. 推しのおかげで、自分が一番変わったと思うところ</div>
-            <div class="a" id="qa-8-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q8の回答" data-placeholder="ここに入力"></div>
-          </div>
-
-          <div class="qa-item" id="qa-9">
-            <div class="q">Q9. 全部ひっくるめて今のあなたが推しに送りたい一言</div>
-            <div class="a" id="qa-9-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q9の回答" data-placeholder="ここに入力"></div>
-          </div>
-
-        </div>
+    <!-- フォームモード: スマホ向け大きめ入力欄 -->
+    <div class="col-form" id="colForm" hidden>
+      <div class="form-item">
+        <label class="form-label" for="form-1">Q1. あなたの名前</label>
+        <textarea class="form-input" id="form-1" rows="2" placeholder="ハンドルネーム可"></textarea>
+      </div>
+      <div class="form-item">
+        <label class="form-label" for="form-2">Q2. 推しの名前</label>
+        <textarea class="form-input" id="form-2" rows="2" placeholder="ここに入力"></textarea>
+      </div>
+      <div class="form-item">
+        <label class="form-label" for="form-3">Q3. 推しを最初に知ったきっかけ</label>
+        <textarea class="form-input" id="form-3" rows="2" placeholder="ここに入力"></textarea>
+      </div>
+      <div class="form-item">
+        <label class="form-label" for="form-4">Q4. 推しのここが一番好き</label>
+        <textarea class="form-input" id="form-4" rows="2" placeholder="ここに入力"></textarea>
+      </div>
+      <div class="form-item">
+        <label class="form-label" for="form-5">Q5. 卒業／終幕を知ったとき、心の中で最初に浮かんだ言葉</label>
+        <textarea class="form-input" id="form-5" rows="2" placeholder="ここに入力"></textarea>
+      </div>
+      <div class="form-item">
+        <label class="form-label" for="form-6">Q6. 「実はそこが一番好きだった」と思う推しの"不完全さ"</label>
+        <textarea class="form-input" id="form-6" rows="2" placeholder="ここに入力"></textarea>
+      </div>
+      <div class="form-item">
+        <label class="form-label" for="form-7">Q7. 当時は言えなかった、今だから推しに伝えたい「ごめん」</label>
+        <textarea class="form-input" id="form-7" rows="2" placeholder="ここに入力"></textarea>
+      </div>
+      <div class="form-item">
+        <label class="form-label" for="form-8">Q8. 推しのおかげで、自分が一番変わったと思うところ</label>
+        <textarea class="form-input" id="form-8" rows="2" placeholder="ここに入力"></textarea>
+      </div>
+      <div class="form-item">
+        <label class="form-label" for="form-9">Q9. 全部ひっくるめて今のあなたが推しに送りたい一言</label>
+        <textarea class="form-input" id="form-9" rows="3" placeholder="ここに入力"></textarea>
       </div>
     </div>
+
+    <!-- プレビューモード: カード直接編集（WYSIWYG） -->
+    <div id="colPreviewContent">
+      <p class="preview-hint">入力したい場所をタップ</p>
+      <div class="card-wrapper">
+        <div id="card">
+          <div class="accent-bar"></div>
+
+          <!-- 花コーナー装飾（各隅に動物を忍ばせています） -->
+
+          <!-- 左上: 鳥 -->
+          <span class="deco-corner deco-tl" aria-hidden="true">
+            <img src="./deco/deco-tl-bird.png" alt="">
+          </span>
+
+          <!-- 右上: うさぎ -->
+          <span class="deco-corner deco-tr" aria-hidden="true">
+            <img src="./deco/deco-tr-rabbit.png" alt="">
+          </span>
+
+          <!-- 左下: 猫 -->
+          <span class="deco-corner deco-bl" aria-hidden="true">
+            <img src="./deco/deco-bl-dog.png" alt="">
+          </span>
+
+          <!-- 右下: 犬 -->
+          <span class="deco-corner deco-br" aria-hidden="true">
+            <img src="./deco/deco-br-cat.png" alt="">
+          </span>
+
+          <div class="card-header">
+            <span class="sheet-title" id="sheetTitle">推しが卒業するときに埋める9つの設問</span>
+          </div>
+
+          <div class="qa-list" id="qaList">
+
+            <div class="qa-item" id="qa-1">
+              <div class="q">Q1. あなたの名前</div>
+              <div class="a" id="qa-1-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q1の回答" data-placeholder="ハンドルネーム可"></div>
+            </div>
+
+            <div class="qa-item" id="qa-2">
+              <div class="q">Q2. 推しの名前</div>
+              <div class="a" id="qa-2-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q2の回答" data-placeholder="ここに入力"></div>
+            </div>
+
+            <div class="qa-item" id="qa-3">
+              <div class="q">Q3. 推しを最初に知ったきっかけ</div>
+              <div class="a" id="qa-3-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q3の回答" data-placeholder="ここに入力"></div>
+            </div>
+
+            <div class="qa-item" id="qa-4">
+              <div class="q">Q4. 推しのここが一番好き</div>
+              <div class="a" id="qa-4-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q4の回答" data-placeholder="ここに入力"></div>
+            </div>
+
+            <div class="qa-item" id="qa-5">
+              <div class="q">Q5. 卒業／終幕を知ったとき、心の中で最初に浮かんだ言葉</div>
+              <div class="a" id="qa-5-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q5の回答" data-placeholder="ここに入力"></div>
+            </div>
+
+            <div class="qa-item" id="qa-6">
+              <div class="q">Q6. 「実はそこが一番好きだった」と思う推しの"不完全さ"</div>
+              <div class="a" id="qa-6-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q6の回答" data-placeholder="ここに入力"></div>
+            </div>
+
+            <div class="qa-item" id="qa-7">
+              <div class="q">Q7. 当時は言えなかった、今だから推しに伝えたい「ごめん」</div>
+              <div class="a" id="qa-7-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q7の回答" data-placeholder="ここに入力"></div>
+            </div>
+
+            <div class="qa-item" id="qa-8">
+              <div class="q">Q8. 推しのおかげで、自分が一番変わったと思うところ</div>
+              <div class="a" id="qa-8-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q8の回答" data-placeholder="ここに入力"></div>
+            </div>
+
+            <div class="qa-item" id="qa-9">
+              <div class="q">Q9. 全部ひっくるめて今のあなたが推しに送りたい一言</div>
+              <div class="a" id="qa-9-a" contenteditable="true" spellcheck="false" role="textbox" aria-label="Q9の回答" data-placeholder="ここに入力"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div><!-- #colPreviewContent -->
 
     <div id="statusMsg" role="status" aria-live="polite"></div>
 
@@ -332,8 +410,6 @@
       <button class="btn-action btn-share" id="btnShare">シェアする</button>
       <button class="btn-action btn-copy" id="btnCopy">テキストをコピー</button>
     </div>
-
-    <p class="reset-hint"><a href="#" id="btnReset" role="button">回答をリセット</a></p>
 
     <div id="shareGuide" hidden aria-live="polite">
       <p class="share-guide-text">投稿画面で <kbd id="pasteShortcut">Ctrl+V</kbd> して画像を貼り付けてください</p>
@@ -361,6 +437,9 @@ const QA_ITEMS = [
   { qaId: 8, label: 'Q8. 推しのおかげで、自分が一番変わったと思うところ' },
   { qaId: 9, label: 'Q9. 全部ひっくるめて今のあなたが推しに送りたい一言' },
 ];
+
+// プレビューモードをデフォルトとする（カードに何を入力するか一目でわかる）
+let currentMode = 'preview';
 
 const ANSWER_FONT_MAX = 11;
 const ANSWER_FONT_MIN = 9;
@@ -396,6 +475,10 @@ function normalizeAnswerText(text) {
 }
 
 function getAnswerVal(qaId) {
+  if (currentMode === 'form') {
+    const textarea = document.getElementById(`form-${qaId}`);
+    return textarea ? textarea.value.trim() : '';
+  }
   const el = getAnswerEl(qaId);
   return normalizeAnswerText(el?.innerText || '');
 }
@@ -443,10 +526,11 @@ function setActionButtonsDisabled(disabled) {
 }
 
 function updateCardAndStatus() {
+  if (currentMode === 'form') {
+    checkOverflowInFormMode();
+    return;
+  }
   const isOverflowing = fitAnswerFontSizeToCard();
-  const filledCount = QA_ITEMS.filter(({ qaId }) => getAnswerVal(qaId) !== '').length;
-  const editHint = document.getElementById('editHint');
-  if (editHint) editHint.textContent = `カードの回答欄をタップして直接入力（${filledCount}/9）`;
   if (isOverflowing) {
     setStatus('警告: 文字量が多いためカード枠からはみ出しています。回答を短くしてください', 'warn');
     setActionButtonsDisabled(true);
@@ -455,6 +539,78 @@ function updateCardAndStatus() {
   setActionButtonsDisabled(false);
   setStatus('');
 }
+
+// --- モード切替 ---
+const colForm = document.getElementById('colForm');
+const colPreviewContent = document.getElementById('colPreviewContent');
+const tabForm = document.getElementById('tabForm');
+const tabPreview = document.getElementById('tabPreview');
+
+function syncFormToCardDOM() {
+  // フォームのテキストをカードのcontenteditable要素に反映（副作用なし）
+  QA_ITEMS.forEach(({ qaId }) => {
+    const textarea = document.getElementById(`form-${qaId}`);
+    const editable = getAnswerEl(qaId);
+    if (textarea && editable) editable.textContent = textarea.value;
+  });
+}
+
+function syncCardToForm() {
+  // カードのcontenteditable要素の値をフォームに反映
+  // textContentを使用: display:none要素でもinnerTextと異なり正しく取得できる
+  QA_ITEMS.forEach(({ qaId }) => {
+    const textarea = document.getElementById(`form-${qaId}`);
+    const editable = getAnswerEl(qaId);
+    if (textarea && editable) {
+      textarea.value = normalizeAnswerText(editable.textContent || '');
+    }
+  });
+}
+
+function checkOverflowInFormMode() {
+  // フォームモード中でもはみ出し検知: カードに一時同期して計測
+  syncFormToCardDOM();
+  // hidden を外して計測（visibility:hidden で画面には見えない状態で行う）
+  colPreviewContent.hidden = false;
+  colPreviewContent.style.visibility = 'hidden';
+  colPreviewContent.style.position = 'absolute';
+
+  const isOverflowing = fitAnswerFontSizeToCard();
+
+  colPreviewContent.hidden = true;
+  colPreviewContent.style.visibility = '';
+  colPreviewContent.style.position = '';
+
+  if (isOverflowing) {
+    setStatus('文字量が多くカードに収まりません。プレビューで確認してください', 'warn');
+    setActionButtonsDisabled(true);
+  } else {
+    setActionButtonsDisabled(false);
+    setStatus('');
+  }
+}
+
+function switchMode(mode) {
+  if (mode === currentMode) return;
+  currentMode = mode; // 先に更新してgetAnswerVal等が新モードで動作するようにする
+  if (mode === 'preview') {
+    syncFormToCardDOM();
+    colForm.hidden = true;
+    colPreviewContent.hidden = false;
+    saveAnswers();           // 表示後にsave（innerTextがdisplay:noneで空になる問題を回避）
+    updateCardAndStatus();   // プレビューモードで実行 → fitAnswerFontSizeToCard
+  } else {
+    syncCardToForm();
+    colForm.hidden = false;
+    colPreviewContent.hidden = true;
+    setStatus('');
+  }
+  tabForm.classList.toggle('active', mode === 'form');
+  tabPreview.classList.toggle('active', mode === 'preview');
+}
+
+tabForm.addEventListener('click', () => switchMode('form'));
+tabPreview.addEventListener('click', () => switchMode('preview'));
 
 function insertTextAtCursor(target, text) {
   const selection = window.getSelection();
@@ -485,6 +641,8 @@ function clearIfEmpty(target) {
 }
 
 let inputDebounceTimer = null;
+
+// プレビューモード: contenteditable のイベント
 document.querySelectorAll('.qa-item .a[contenteditable="true"]').forEach((el) => {
   el.addEventListener('input', () => {
     clearIfEmpty(el);
@@ -524,8 +682,20 @@ document.querySelectorAll('.qa-item .a[contenteditable="true"]').forEach((el) =>
   });
 });
 
+// フォームモード: textarea のイベント
+document.querySelectorAll('.form-input').forEach(textarea => {
+  textarea.addEventListener('input', () => {
+    if (inputDebounceTimer) clearTimeout(inputDebounceTimer);
+    inputDebounceTimer = setTimeout(() => {
+      saveAnswers();
+      checkOverflowInFormMode();
+    }, 300);
+  });
+});
+
 // 初期表示
 restoreAnswers();
+syncCardToForm();    // ストレージから復元した値をフォームにも反映
 updateCardAndStatus();
 
 // 背景画像を data URL として取得するヘルパー
@@ -575,6 +745,25 @@ async function generateCardImage() {
   }
 }
 
+// フォームモード対応: 画像生成前にカードを一時表示してキャプチャする
+// domToPng は #card 要素のみ対象なので他要素の表示状態は影響しない
+async function generateCardImageFromCurrentMode() {
+  const inFormMode = (currentMode === 'form');
+  if (inFormMode) {
+    // フォームの値をカードに反映し、hidden を一時解除してレイアウト計算を可能にする
+    syncFormToCardDOM();
+    colPreviewContent.hidden = false;
+    fitAnswerFontSizeToCard();
+  }
+  try {
+    return await generateCardImage();
+  } finally {
+    if (inFormMode) {
+      colPreviewContent.hidden = true;
+    }
+  }
+}
+
 function dataUrlToFile(dataUrl, filename) {
   const arr = dataUrl.split(',');
   const mime = arr[0].match(/:(.*?);/)[1];
@@ -605,7 +794,7 @@ document.getElementById('btnSave').addEventListener('click', async () => {
   setStatus('生成中...');
 
   try {
-    const dataUrl = await generateCardImage();
+    const dataUrl = await generateCardImageFromCurrentMode();
     const a = document.createElement('a');
     a.href = dataUrl;
     a.download = `${getAnswerVal(2) || 'card'}.png`;
@@ -631,7 +820,7 @@ document.getElementById('btnShare').addEventListener('click', async () => {
   const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
   try {
-    const dataUrl = await generateCardImage();
+    const dataUrl = await generateCardImageFromCurrentMode();
     const fileName = `${getAnswerVal(2) || 'card'}.png`;
     const file = dataUrlToFile(dataUrl, fileName);
 
@@ -667,6 +856,7 @@ document.getElementById('btnReset').addEventListener('click', (e) => {
   e.preventDefault();
   if (!confirm('すべての回答を削除してよいですか？')) return;
   document.querySelectorAll('.qa-item .a').forEach(el => { el.textContent = ''; });
+  document.querySelectorAll('.form-input').forEach(ta => { ta.value = ''; });
   localStorage.removeItem(STORAGE_KEY);
   updateCardAndStatus();
 });
