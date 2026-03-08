@@ -7,12 +7,12 @@
   <meta name="description" content="推しの卒業を9つの設問で振り返り、カード画像として保存・シェアできるツール">
   <meta property="og:title" content="推しが卒業するときに埋める9つの設問">
   <meta property="og:description" content="推しの卒業を9つの設問で振り返り、カード画像として保存・シェアできるツール">
-  <meta property="og:image" content="https://eikenhibyo-pixel.github.io/g9card/deco/preview.png">
+  <meta property="og:image" content="https://eikenhibyo-pixel.github.io/g9card/assets/preview.png">
   <meta property="og:url" content="https://eikenhibyo-pixel.github.io/g9card/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="推しが卒業するときに埋める9つの設問">
-  <meta name="twitter:image" content="https://eikenhibyo-pixel.github.io/g9card/deco/preview.png">
+  <meta name="twitter:image" content="https://eikenhibyo-pixel.github.io/g9card/assets/preview.png">
   <link rel="icon" href="./favicon.png" type="image/png">
   <!-- Bunny Fonts: Google Fonts の代替（IP送信なし・SIL OFL） -->
   <link rel="preconnect" href="https://fonts.bunny.net">
@@ -64,7 +64,7 @@
       max-width: 360px;
       height: 620px;
       background-color: #FFFCF8;
-      background-image: url('./deco/card-bg.jpg');
+      background-image: url('./assets/card-bg.jpg');
       background-size: cover;
       background-repeat: no-repeat;
       background-position: center;
@@ -330,22 +330,22 @@
 
           <!-- 左上: 鳥 -->
           <span class="deco-corner deco-tl" aria-hidden="true">
-            <img src="./deco/deco-tl-bird.png" alt="">
+            <img src="./assets/deco-tl-bird.png" alt="">
           </span>
 
           <!-- 右上: うさぎ -->
           <span class="deco-corner deco-tr" aria-hidden="true">
-            <img src="./deco/deco-tr-rabbit.png" alt="">
+            <img src="./assets/deco-tr-rabbit.png" alt="">
           </span>
 
           <!-- 左下: 猫 -->
           <span class="deco-corner deco-bl" aria-hidden="true">
-            <img src="./deco/deco-bl-dog.png" alt="">
+            <img src="./assets/deco-bl-dog.png" alt="">
           </span>
 
           <!-- 右下: 犬 -->
           <span class="deco-corner deco-br" aria-hidden="true">
-            <img src="./deco/deco-br-cat.png" alt="">
+            <img src="./assets/deco-br-cat.png" alt="">
           </span>
 
           <div class="card-header">
@@ -705,7 +705,7 @@ updateCardAndStatus();
 // 背景画像を data URL として取得するヘルパー
 // http/https: fetch（CORSキャッシュ汚染を回避）
 // file://: Chromeはfetchをブロックするため new Image → canvas で変換
-const BG_IMG_URL = './deco/card-bg.jpg';
+const BG_IMG_URL = './assets/card-bg.jpg';
 let bgCardDataUrl = null;
 
 async function loadBgAsDataUrl() {
