@@ -13,6 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="推しが卒業するときに埋める9つの設問">
   <meta name="twitter:image" content="https://eikenhibyo-pixel.github.io/g9card/assets/preview.png">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://fonts.bunny.net 'unsafe-inline'; font-src https://fonts.bunny.net; img-src 'self' data: blob:; connect-src 'self'; base-uri 'self';">
   <link rel="icon" href="./favicon.png" type="image/png">
   <!-- Bunny Fonts: Google Fonts の代替（IP送信なし・SIL OFL） -->
   <link rel="preconnect" href="https://fonts.bunny.net">
@@ -326,7 +327,7 @@
         <div id="card">
           <div class="accent-bar"></div>
 
-          <!-- 花コーナー装飾（各隅に動物を忍ばせています） -->
+          <!-- 花コーナー装飾 -->
 
           <!-- 左上: 鳥 -->
           <span class="deco-corner deco-tl" aria-hidden="true">
@@ -338,12 +339,12 @@
             <img src="./assets/deco-tr-rabbit.png" alt="">
           </span>
 
-          <!-- 左下: 猫 -->
+          <!-- 左下: 犬 -->
           <span class="deco-corner deco-bl" aria-hidden="true">
             <img src="./assets/deco-bl-dog.png" alt="">
           </span>
 
-          <!-- 右下: 犬 -->
+          <!-- 右下: 猫 -->
           <span class="deco-corner deco-br" aria-hidden="true">
             <img src="./assets/deco-br-cat.png" alt="">
           </span>
@@ -422,7 +423,7 @@
 </div>
 
 <!-- modern-screenshot (MIT) -->
-<script src="https://cdn.jsdelivr.net/npm/modern-screenshot@4.4.39/dist/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-screenshot@4.4.39/dist/index.js" integrity="sha384-NeS4652m0nhya1JOA13DmKmR24bnK/+kQGMmJ3Ws7qipMG64xmyweG66thRmpU+Y" crossorigin="anonymous"></script>
 
 <script>
 const STORAGE_KEY = 'g9card-answers';
@@ -452,7 +453,10 @@ function saveAnswers() {
     const data = {};
     QA_ITEMS.forEach(({ qaId }) => { data[qaId] = getAnswerVal(qaId); });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  } catch (_) {}
+  } catch (_) {
+    // QuotaExceededError 等: ユーザーに通知
+    setStatus('回答の自動保存に失敗しました（ブラウザのストレージ容量不足の可能性があります）', 'warn');
+  }
 }
 
 function restoreAnswers() {
@@ -521,7 +525,8 @@ function fitAnswerFontSizeToCard() {
 }
 
 function setActionButtonsDisabled(disabled) {
-  ['btnSave', 'btnShare', 'btnCopy'].forEach(id => {
+  // btnCopy はカード描画と無関係なので overflow 時も無効化しない
+  ['btnSave', 'btnShare'].forEach(id => {
     document.getElementById(id).disabled = disabled;
   });
 }
@@ -548,7 +553,7 @@ const tabForm = document.getElementById('tabForm');
 const tabPreview = document.getElementById('tabPreview');
 
 function syncFormToCardDOM() {
-  // フォームのテキストをカードのcontenteditable要素に反映（副作用なし）
+  // フォームのテキストをカードのcontenteditable要素に反映
   QA_ITEMS.forEach(({ qaId }) => {
     const textarea = document.getElementById(`form-${qaId}`);
     const editable = getAnswerEl(qaId);
@@ -558,12 +563,13 @@ function syncFormToCardDOM() {
 
 function syncCardToForm() {
   // カードのcontenteditable要素の値をフォームに反映
-  // textContentを使用: display:none要素でもinnerTextと異なり正しく取得できる
+  // innerText を使用: <br> を改行として扱うため textContent より正確
+  // ※ この関数はカード要素が visible な状態でのみ呼ばれるため innerText が機能する
   QA_ITEMS.forEach(({ qaId }) => {
     const textarea = document.getElementById(`form-${qaId}`);
     const editable = getAnswerEl(qaId);
     if (textarea && editable) {
-      textarea.value = normalizeAnswerText(editable.textContent || '');
+      textarea.value = normalizeAnswerText(editable.innerText || '');
     }
   });
 }
@@ -571,16 +577,15 @@ function syncCardToForm() {
 function checkOverflowInFormMode() {
   // フォームモード中でもはみ出し検知: カードに一時同期して計測
   syncFormToCardDOM();
-  // hidden を外して計測（visibility:hidden で画面には見えない状態で行う）
+  // hidden を外して計測（visibility:hidden のみ使用、position:absolute は使わない）
+  // WHY: position:absolute にするとカード幅が変わりフォントサイズ調整が不正確になるため
   colPreviewContent.hidden = false;
   colPreviewContent.style.visibility = 'hidden';
-  colPreviewContent.style.position = 'absolute';
 
   const isOverflowing = fitAnswerFontSizeToCard();
 
   colPreviewContent.hidden = true;
   colPreviewContent.style.visibility = '';
-  colPreviewContent.style.position = '';
 
   if (isOverflowing) {
     setStatus('文字量が多くカードに収まりません。プレビューで確認してください', 'warn');
@@ -684,6 +689,30 @@ document.querySelectorAll('.qa-item .a[contenteditable="true"]').forEach((el) =>
   el.addEventListener('focus', () => {
     setTimeout(() => el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 300);
   });
+
+  // HTML/画像のドロップによるカード汚染を防止
+  el.addEventListener('drop', (event) => {
+    event.preventDefault();
+    const text = event.dataTransfer?.getData('text/plain') || '';
+    if (text) {
+      el.focus();
+      insertTextAtCursor(el, text);
+      clearIfEmpty(el);
+      saveAnswers();
+      updateCardAndStatus();
+    }
+  });
+
+  // Android IME の Enter が keydown を発火しない場合の対策
+  el.addEventListener('beforeinput', (event) => {
+    if (event.inputType === 'insertParagraph') {
+      event.preventDefault();
+      insertTextAtCursor(el, '\n');
+      clearIfEmpty(el);
+      saveAnswers();
+      updateCardAndStatus();
+    }
+  });
 });
 
 // フォームモード: textarea のイベント
@@ -703,8 +732,8 @@ syncCardToForm();    // ストレージから復元した値をフォームに�
 updateCardAndStatus();
 
 // 背景画像を data URL として取得するヘルパー
-// http/https: fetch（CORSキャッシュ汚染を回避）
-// file://: Chromeはfetchをブロックするため new Image → canvas で変換
+// WHY: connect-src 'self' でオリジン内 fetch のみ許可、外部への流出を防ぐ
+// WHY: file:// では fetch が失敗するが catch で null フォールバックするため致命的ではない
 const BG_IMG_URL = './assets/card-bg.jpg';
 let bgCardDataUrl = null;
 
@@ -768,6 +797,16 @@ async function generateCardImageFromCurrentMode() {
   }
 }
 
+// ファイル名からOSの禁止文字を除去するサニタイズ
+// WHY: Q2（推し名）に / \ < > : " | ? * や制御文字が入るとダウンロードが壊れる可能性がある
+// WHY: Windows予約名・末尾ドット/スペース・長さ上限も対処してインジェクション耐性を強化
+function sanitizeFilename(name) {
+  const WINDOWS_RESERVED = /^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$/i;
+  let s = name.replace(/[/\\<>:"|?*\x00-\x1f\x7f]/g, '_').replace(/^\.+/, '').replace(/[\s.]+$/, '').trim();
+  if (!s || WINDOWS_RESERVED.test(s)) s = 'card';
+  return s.slice(0, 100);
+}
+
 function dataUrlToFile(dataUrl, filename) {
   const arr = dataUrl.split(',');
   const mime = arr[0].match(/:(.*?);/)[1];
@@ -801,11 +840,12 @@ document.getElementById('btnSave').addEventListener('click', async () => {
     const dataUrl = await generateCardImageFromCurrentMode();
     const a = document.createElement('a');
     a.href = dataUrl;
-    a.download = `${getAnswerVal(2) || 'card'}.png`;
+    a.download = `${sanitizeFilename(getAnswerVal(2))}.png`;
     a.click();
     setStatus('保存しました', 'ok');
   } catch (e) {
-    setStatus(`エラー: ${e.message}`, 'err');
+    console.error(e);
+    setStatus('エラーが発生しました', 'err');
   } finally {
     btn.textContent = origLabel;
     btn.disabled = false;
@@ -825,7 +865,7 @@ document.getElementById('btnShare').addEventListener('click', async () => {
 
   try {
     const dataUrl = await generateCardImageFromCurrentMode();
-    const fileName = `${getAnswerVal(2) || 'card'}.png`;
+    const fileName = `${sanitizeFilename(getAnswerVal(2))}.png`;
     const file = dataUrlToFile(dataUrl, fileName);
 
     if (isMobile && navigator.canShare?.({ files: [file] })) {
@@ -839,15 +879,22 @@ document.getElementById('btnShare').addEventListener('click', async () => {
         setStatus('');
         document.getElementById('shareGuide').hidden = false;
       } catch (_) {
-        // clipboard.write 非対応 or 拒否 → 画像DL + X投稿画面を自動で開く
+        // clipboard.write 非対応 or 拒否 → 画像DL + シェアガイドパネルを表示
+        // WHY: await 後に window.open を呼ぶとポップアップブロックされるため
+        //      ユーザークリックに委譲する <a> タグ方式に統一する
         const a = document.createElement('a');
         a.href = dataUrl; a.download = fileName; a.click();
-        window.open('https://x.com/intent/post?text=' + encodeURIComponent(getHashtags()), '_blank');
-        setStatus('画像を保存しました。X投稿画面で添付してください', 'ok');
+        const guideHint = document.querySelector('#shareGuide .share-guide-hint');
+        if (guideHint) guideHint.textContent = '画像を保存しました。X投稿に画像を添付してください';
+        document.getElementById('shareGuide').hidden = false;
+        setStatus('');
       }
     }
   } catch (e) {
-    if (e.name !== 'AbortError') setStatus(`エラー: ${e.message}`, 'err');
+    if (e.name !== 'AbortError') {
+      console.error(e);
+      setStatus('エラーが発生しました', 'err');
+    }
     else setStatus('');
   } finally {
     btn.textContent = origLabel;
@@ -866,7 +913,8 @@ document.getElementById('btnReset').addEventListener('click', (e) => {
 });
 
 // Mac/iOS では Ctrl+V → ⌘V に表示切替
-if (/Mac|iPhone|iPad|iPod/.test(navigator.platform)) {
+// navigator.platform は非推奨。userAgentData.platform でフォールバック付きに変更
+if (/Mac|iPhone|iPad|iPod/.test(navigator.userAgentData?.platform || navigator.platform)) {
   const pasteShortcut = document.getElementById('pasteShortcut');
   if (pasteShortcut) pasteShortcut.textContent = '⌘V';
 }
@@ -893,8 +941,9 @@ document.getElementById('btnCopy').addEventListener('click', async () => {
       ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
       document.body.appendChild(ta);
       ta.focus(); ta.select();
-      document.execCommand('copy');
+      const ok = document.execCommand('copy');
       document.body.removeChild(ta);
+      if (!ok) throw new Error('execCommand copy failed');
     }
     setStatus('テキストをコピーしました', 'ok');
   } catch {
@@ -905,6 +954,10 @@ document.getElementById('btnCopy').addEventListener('click', async () => {
 // ガイドパネルのXリンクにハッシュタグを設定
 document.getElementById('shareGuideLink').href =
   'https://x.com/intent/post?text=' + encodeURIComponent(getHashtags());
+
+// ページ全体でのドロップによるブラウザ遷移を防止
+document.addEventListener('dragover', (e) => e.preventDefault());
+document.addEventListener('drop', (e) => e.preventDefault());
 </script>
 </body>
 </html>
