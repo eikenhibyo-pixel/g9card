@@ -184,8 +184,8 @@
     }
     .btn-save { background: #2A2420; color: #fff; }
     .btn-save:active { background: #3D3430; }
-    .btn-share { background: #1D9BF0; color: #fff; }
-    .btn-share:active { background: #1a8cd8; }
+    .btn-action-secondary { background: #1D9BF0; color: #fff; }
+    .btn-action-secondary:active { background: #1a8cd8; }
     .btn-copy { background: #FFFCF8; color: #2A2420; border: 1.5px solid #C8B8B0; }
     .btn-copy:active { background: #F0E8E0; }
     .btn-action:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -409,13 +409,13 @@
 
     <div class="action-btns">
       <button class="btn-action btn-save" id="btnSave">画像を保存</button>
-      <button class="btn-action btn-share" id="btnShare">シェアする</button>
+      <button class="btn-action btn-action-secondary" id="btnShare">シェアする</button>
       <button class="btn-action btn-copy" id="btnCopy">テキストをコピー</button>
     </div>
 
     <div id="shareGuide" hidden aria-live="polite">
       <p class="share-guide-text">投稿画面で <kbd id="pasteShortcut">Ctrl+V</kbd> して画像を貼り付けてください</p>
-      <a id="shareGuideLink" href="https://x.com/intent/post?text=" target="_blank" rel="noopener" class="btn-action btn-share share-guide-btn">X投稿画面を開く</a>
+      <a id="shareGuideLink" href="https://x.com/intent/post?text=" target="_blank" rel="noopener" class="btn-action btn-action-secondary share-guide-btn">X投稿画面を開く</a>
       <p class="share-guide-hint">画像はクリップボードにコピー済みです</p>
     </div>
   </div>
