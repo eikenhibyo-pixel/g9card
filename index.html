@@ -194,17 +194,17 @@
     .reset-hint { font-size: 12px; color: #8C7E74; text-align: center; margin-bottom: 6px; }
     .reset-hint a { color: #B04A4A; text-decoration: underline; }
 
-    #shareGuide {
+    #postGuide {
       margin-bottom: 20px;
       text-align: center;
     }
-    .share-guide-text {
+    .post-guide-text {
       font-size: 13px;
       color: #2a7d2a;
       font-weight: 700;
       margin-bottom: 8px;
     }
-    .share-guide-btn {
+    .post-guide-btn {
       display: block;
       text-decoration: none;
       text-align: center;
@@ -214,7 +214,7 @@
       font-weight: 700;
       margin-bottom: 8px;
     }
-    .share-guide-hint {
+    .post-guide-hint {
       font-size: 11px;
       color: #8C7E74;
     }
@@ -409,14 +409,14 @@
 
     <div class="action-btns">
       <button class="btn-action btn-save" id="btnSave">画像を保存</button>
-      <button class="btn-action btn-action-secondary" id="btnShare">シェアする</button>
+      <button class="btn-action btn-action-secondary" id="btnPost">シェアする</button>
       <button class="btn-action btn-copy" id="btnCopy">テキストをコピー</button>
     </div>
 
-    <div id="shareGuide" hidden aria-live="polite">
-      <p class="share-guide-text">投稿画面で <kbd id="pasteShortcut">Ctrl+V</kbd> して画像を貼り付けてください</p>
-      <a id="shareGuideLink" href="https://x.com/intent/post?text=" target="_blank" rel="noopener" class="btn-action btn-action-secondary share-guide-btn">X投稿画面を開く</a>
-      <p class="share-guide-hint">画像はクリップボードにコピー済みです</p>
+    <div id="postGuide" hidden aria-live="polite">
+      <p class="post-guide-text">投稿画面で <kbd id="pasteShortcut">Ctrl+V</kbd> して画像を貼り付けてください</p>
+      <a id="postGuideLink" href="https://x.com/intent/post?text=" target="_blank" rel="noopener" class="btn-action btn-action-secondary post-guide-btn">X投稿画面を開く</a>
+      <p class="post-guide-hint">画像はクリップボードにコピー済みです</p>
     </div>
   </div>
 
@@ -526,7 +526,7 @@ function fitAnswerFontSizeToCard() {
 
 function setActionButtonsDisabled(disabled) {
   // btnCopy はカード描画と無関係なので overflow 時も無効化しない
-  ['btnSave', 'btnShare'].forEach(id => {
+  ['btnSave', 'btnPost'].forEach(id => {
     document.getElementById(id).disabled = disabled;
   });
 }
@@ -614,7 +614,7 @@ function switchMode(mode) {
   tabForm.classList.toggle('active', mode === 'form');
   tabPreview.classList.toggle('active', mode === 'preview');
   document.getElementById('btnSave').hidden = (mode === 'form');
-  document.getElementById('btnShare').hidden = (mode === 'form');
+  document.getElementById('btnPost').hidden = (mode === 'form');
 }
 
 tabForm.addEventListener('click', () => switchMode('form'));
@@ -825,7 +825,7 @@ function getHashtags() {
   return '#推し卒業 #推しテンプレ';
 }
 
-function hideShareGuide() { document.getElementById('shareGuide').hidden = true; }
+function hidePostGuide() { document.getElementById('postGuide').hidden = true; }
 
 // ---- 画像を保存 ----
 document.getElementById('btnSave').addEventListener('click', async () => {
@@ -833,7 +833,7 @@ document.getElementById('btnSave').addEventListener('click', async () => {
   const origLabel = btn.textContent;
   btn.disabled = true;
   btn.textContent = '生成中…';
-  hideShareGuide();
+  hidePostGuide();
   setStatus('生成中...');
 
   try {
@@ -853,10 +853,10 @@ document.getElementById('btnSave').addEventListener('click', async () => {
 });
 
 // ---- シェアする ----
-document.getElementById('btnShare').addEventListener('click', async () => {
-  const btn = document.getElementById('btnShare');
+document.getElementById('btnPost').addEventListener('click', async () => {
+  const btn = document.getElementById('btnPost');
   const origLabel = btn.textContent;
-  hideShareGuide();
+  hidePostGuide();
   btn.disabled = true;
   btn.textContent = '生成中…';
   setStatus('生成中...');
@@ -877,16 +877,16 @@ document.getElementById('btnShare').addEventListener('click', async () => {
       try {
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': file })]);
         setStatus('');
-        document.getElementById('shareGuide').hidden = false;
+        document.getElementById('postGuide').hidden = false;
       } catch (_) {
         // clipboard.write 非対応 or 拒否 → 画像DL + シェアガイドパネルを表示
         // WHY: await 後に window.open を呼ぶとポップアップブロックされるため
         //      ユーザークリックに委譲する <a> タグ方式に統一する
         const a = document.createElement('a');
         a.href = dataUrl; a.download = fileName; a.click();
-        const guideHint = document.querySelector('#shareGuide .share-guide-hint');
+        const guideHint = document.querySelector('#postGuide .post-guide-hint');
         if (guideHint) guideHint.textContent = '画像を保存しました。X投稿に画像を添付してください';
-        document.getElementById('shareGuide').hidden = false;
+        document.getElementById('postGuide').hidden = false;
         setStatus('');
       }
     }
@@ -921,7 +921,7 @@ if (/Mac|iPhone|iPad|iPod/.test(navigator.userAgentData?.platform || navigator.p
 
 // ---- テキストをコピー ----
 document.getElementById('btnCopy').addEventListener('click', async () => {
-  hideShareGuide();
+  hidePostGuide();
   const lines = [];
   for (const item of QA_ITEMS) {
     const val = getAnswerVal(item.qaId);
@@ -952,7 +952,7 @@ document.getElementById('btnCopy').addEventListener('click', async () => {
 });
 
 // ガイドパネルのXリンクにハッシュタグを設定
-document.getElementById('shareGuideLink').href =
+document.getElementById('postGuideLink').href =
   'https://x.com/intent/post?text=' + encodeURIComponent(getHashtags());
 
 // ページ全体でのドロップによるブラウザ遷移を防止
