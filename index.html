@@ -415,7 +415,7 @@
 
     <div id="postGuide" hidden aria-live="polite">
       <p class="post-guide-text">投稿画面で <kbd id="pasteShortcut">Ctrl+V</kbd> して画像を貼り付けてください</p>
-      <a id="postGuideLink" href="https://x.com/intent/post?text=" target="_blank" rel="noopener" class="btn-action btn-action-secondary post-guide-btn">X投稿画面を開く</a>
+      <button id="postGuideLink" class="btn-action btn-action-secondary post-guide-btn">X投稿画面を開く</button>
       <p class="post-guide-hint">画像はクリップボードにコピー済みです</p>
     </div>
   </div>
@@ -951,9 +951,14 @@ document.getElementById('btnCopy').addEventListener('click', async () => {
   }
 });
 
-// ガイドパネルのXリンクにハッシュタグを設定
-document.getElementById('postGuideLink').href =
-  'https://x.com/intent/post?text=' + encodeURIComponent(getHashtags());
+// ガイドパネルのX投稿ボタンにURL設定とクリックハンドラを登録
+// WHY: <a href="x.com/intent/post?..."> はAdGuardのコスメティックフィルタで非表示になるため
+//      <button> + window.open に変更（直接クリックなのでポップアップブロックは発動しない）
+const postGuideLink = document.getElementById('postGuideLink');
+postGuideLink.dataset.url = 'https://x.com/intent/post?text=' + encodeURIComponent(getHashtags());
+postGuideLink.addEventListener('click', () => {
+  window.open(postGuideLink.dataset.url, '_blank', 'noopener,noreferrer');
+});
 
 // ページ全体でのドロップによるブラウザ遷移を防止
 document.addEventListener('dragover', (e) => e.preventDefault());
